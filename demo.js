@@ -1,7 +1,10 @@
+const routes={"cena-prazdnika": "ceny", "vyhod-v-svet": "afisha", "moda-na-proshloe": "retro", "kino-pod-yolkoy": "kino"}
 // Static showcase only. No network submissions, cookies, accounts or shared totals.
 import {catalog,epoch} from './catalog.js'
 const names=Object.keys(catalog)
-export const base=new URL('.',import.meta.url)
+export const base=new URL('.',document.baseURI)
+export const playURL=slug=>new URL(routes[slug]+'/',base).href
+export const articleURL=slug=>new URL('journal/'+(routes[slug]&&routes[slug]!=='ceny'?routes[slug]+'/':''),base).href
 const mskDay=()=>new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Moscow',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date())
 export function select(slug){
   const offset=Math.round((Date.parse(mskDay())-Date.parse(epoch))/86400000)

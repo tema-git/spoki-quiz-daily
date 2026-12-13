@@ -13,7 +13,7 @@ export const catalog={
     "options": [
      [
       "Ёлочная игрушка",
-      "Коза от TSAR в ЦУМе",
+      "Коза от TSAR · ЦУМ",
       "goat"
      ],
      [
@@ -154,7 +154,7 @@ export const catalog={
      ],
      [
       "Шесть игрушек",
-      "Набор Goat Tales в ЦУМе",
+      "Набор Goat Tales · ЦУМ",
       "six"
      ]
     ],

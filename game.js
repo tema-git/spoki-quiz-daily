@@ -3,10 +3,10 @@ import {icon,esc,copy,number,tilt,reduced} from './ui.js'
 
 const root=document.querySelector('#game')
 const widget=document.body.classList.contains('embedded')
-import {demoApi as api,base} from './demo.js'
+import {demoApi as api,playURL} from './demo.js'
 const simulated=true
 const params=new URLSearchParams(location.search)
-const requested=location.pathname.startsWith('/play/')?location.pathname.slice(6):params.get('slug')||'daily'
+const requested=document.body.dataset.issue||params.get('slug')||'daily'
 const channel=params.get('channel'),publisher=params.get('parent')
 const nested=widget && parent!==window && /^[a-f0-9]{32}$/.test(channel) && /^https?:\/\/[a-z0-9.-]+(:[0-9]+)?$/i.test(publisher)
 const post=(type,body={})=>{if(nested)parent.postMessage({type:'spoki.'+type,channel,...body},publisher)}
@@ -29,7 +29,7 @@ const ctx=()=>({slug:issue.slug,qid:q().id})
 const factText=s=>esc(s).replace(/(\d) (?=\d{3}(?:\D|$)|₽)/g,'$1 ')
 const cash=n=>number(n)+' ₽'
 const pct=n=>n.toLocaleString('ru-RU')+'%'
-const urlFor=slug=>base+'play.html?slug='+slug
+const urlFor=slug=>playURL(slug)
 const glint=`<svg class="glint" aria-hidden="true" width="55" height="22" viewBox="0 0 55 22" fill="currentColor"><path d="M47 0Q47 10 55 11Q47 12 47 22Q46 12 39 11Q46 10 47 0M0 11L33 10V12Z"/></svg>`
 const plate=(id,layer)=>`<canvas class="${layer}" data-drawing="${id}" ${layer==='subject'?'data-art="'+id+'"':''} width="960" height="600" aria-hidden="true"></canvas>`
 const art=id=>`<span class="art art-${id}" style="--tone:${colors[id]}">${plate(id,'sky')}${id==='grove'?plate(id,'far'):''}<span class="object">${plate(id,'subject')}${id==='goat'?plate(id,'jewels'):''}</span></span>`
@@ -60,7 +60,7 @@ function more(){
   if(widget)return ''
   return `<section class="more" aria-label="Другие викторины">
   <h2>Другие викторины</h2>
-  <div class="stack">${issue.issues.filter(i=>i.slug!==issue.slug).map(i=>`<a class="teaser" href="./play.html?slug=${i.slug}">
+  <div class="stack">${issue.issues.filter(i=>i.slug!==issue.slug).map(i=>`<a class="teaser" href="${playURL(i.slug)}">
     ${art(i.slug==='kino-pod-yolkoy'?'projector':i.slug==='vyhod-v-svet'?'gum':i.slug==='moda-na-proshloe'?'tv':'goat')}
     <span><strong>${esc(i.title)}</strong><small>${esc(i.teaser)}</small></span>${icon('arrow',24)}</a>`).join('')}</div>
   </section>`
@@ -112,7 +112,7 @@ function previous(){
   const item=issue.rounds[n-1]
   return `<aside class="previous" aria-label="Ответ на вопрос ${n}" id="previous">
     <div class="last-head"><strong class="${win?'right':'wrong'}">${icon(win?'check':'close',17)}${verdict(win)}</strong>
-      <span>Вопрос ${n}${simulated?' · Доли смоделированы':''}</span></div>
+      <span>Вопрос ${n}</span></div>
     <div class="last-pair">${item.options.map((o,k)=>{
       const good=k===result.correct
       return `<div class="${good?'right':picked===k?'wrong':''}"><span>${good?icon('check',16):k===picked?icon('close',15):''}${esc(o[0])}</span><b>${pct(result.shares[k])}</b>
@@ -229,7 +229,7 @@ function swipeNext(panel,advance){
 function reveal(result,picked,source){
   const item=q(),win=result.correct===picked
   const price=result.prices?'Разница '+cash(Math.abs(result.prices[0]-result.prices[1])):''
-  const note=simulated?'Доли смоделированы':!reader||practice?'Тренировка':result.saved?'':'Учтён первый голос'
+  const note=simulated?'':!reader||practice?'Тренировка':result.saved?'':'Учтён первый голос'
   const final=index===issue.rounds.length-1
   const adExample=item.id==='goat'||item.ad
   root.innerHTML=`<section class="round outcome">
@@ -273,7 +273,7 @@ function finish(){
       <button class="action" id="share">${icon('share')}Поделиться</button>
       <button class="outline" id="again">${icon('refresh')}Сыграть ещё раз</button>
     </div>
-    <p class="hint">${simulated&&issue.mode!=='blitz'?'Доли смоделированы. ':''}При повторе меняется только личный счёт.</p>
+    <p class="hint">При повторе меняется только личный счёт.</p>
     <details ${issue.mode==='blitz'?'open':''}><summary>Разбор ответов</summary>
       ${history.map(({result,win,picked},i)=>{
         const item=issue.rounds[i]

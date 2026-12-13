@@ -264,7 +264,7 @@ button.choice.chosen{outline:3px solid var(--fg);outline-offset:-3px}
  .label strong{font-size:clamp(18px,4.4vw,22px);line-height:1.12;display:block;text-wrap:balance}
  .label small{font-size:14px;line-height:1.3;margin-top:6px;text-wrap:balance}
  .choice>.art{margin:0;width:100%;overflow:hidden}
- .choice>.art .object{width:118%;margin:0 -9%}
+ .choice>.art .object{width:128%;margin:0 -14%}
  .or{width:44px;height:44px;top:24%;font-size:18px}
  .more{margin-top:32px;padding-top:21px}
  .more h2{font-size:32px;margin-bottom:11px}
@@ -291,8 +291,10 @@ button.choice.chosen{outline:3px solid var(--fg);outline-offset:-3px}
 }
 
 @media(max-width:680px){
- .choice>.art-grove .object,.choice>.art-grove .far{width:111%;margin:0 -5.5%}
- .choice>.art{aspect-ratio:4/3;display:flex;align-items:center}
+ .choice>.art-grove .object,.choice>.art-grove .far{width:116%;margin:auto -8%}
+ .choice>:is(.art-gum,.art-ship,.art-cylinder,.art-fir) .object{width:121%;margin:0 -10.5%}
+ .choice>.art-house .object{width:118%;margin:0 -9%}
+ .choice>.art{aspect-ratio:11/9;display:flex;align-items:center}
  .choice>.art .object{flex-shrink:0}
  .choice .caption{padding-top:8px}
 }
@@ -323,7 +325,7 @@ button.choice.chosen{outline:3px solid var(--fg);outline-offset:-3px}
  .choice .circle{display:none}
 }
 @media(max-width:680px){
- .choice>.art-goat .object{width:122%;margin:0 -11%}
+ .choice>.art-goat .object{width:132%;margin:0 -16%}
  .round.outcome,.embedded .round.outcome{padding-top:12px}
  .round.fast,.embedded .round.fast{padding-top:12px}
  .outcome .mast.compact h1,.fast .mast.compact h1{font-size:clamp(31px,9.6vw,41px);margin:2px 0 0}
@@ -359,6 +361,10 @@ button.choice.chosen{outline:3px solid var(--fg);outline-offset:-3px}
  .last-pair>div{align-items:start;flex-direction:column;justify-content:space-between}
  .previous .last-head{align-items:start}
 }
+@media(max-width:356px){
+ .art-projector~.caption,.art-projector~.result-caption{padding-inline:4px}
+ .art-projector~.caption .label strong,.art-projector~.result-caption>strong{font-size:16px;letter-spacing:-.047em}
+}
 @media(max-width:335px){.next .action svg{display:none}.next .action{padding:0 8px;flex:1}.next .progress{min-width:0}}
 
 </style>
@@ -386,7 +392,7 @@ const catalog={
     "options": [
      [
       "Ёлочная игрушка",
-      "Коза от TSAR в ЦУМе",
+      "Коза от TSAR · ЦУМ",
       "goat"
      ],
      [
@@ -527,7 +533,7 @@ const catalog={
      ],
      [
       "Шесть игрушек",
-      "Набор Goat Tales в ЦУМе",
+      "Набор Goat Tales · ЦУМ",
       "six"
      ]
     ],
@@ -972,10 +978,13 @@ const catalog={
  }
 }
 
+const routes={"cena-prazdnika": "ceny", "vyhod-v-svet": "afisha", "moda-na-proshloe": "retro", "kino-pod-yolkoy": "kino"}
 // Static showcase only. No network submissions, cookies, accounts or shared totals.
 
 const names=Object.keys(catalog)
-const base=new URL('.',import.meta.url)
+const base=new URL('.',document.baseURI)
+const playURL=slug=>new URL(routes[slug]+'/',base).href
+const articleURL=slug=>new URL('journal/'+(routes[slug]&&routes[slug]!=='ceny'?routes[slug]+'/':''),base).href
 const mskDay=()=>new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Moscow',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date())
 function select(slug){
   const offset=Math.round((Date.parse(mskDay())-Date.parse(epoch))/86400000)
@@ -1770,7 +1779,7 @@ const widget=document.body.classList.contains('embedded')
 
 const simulated=true
 const params=new URLSearchParams(location.search)
-const requested=location.pathname.startsWith('/play/')?location.pathname.slice(6):params.get('slug')||'daily'
+const requested=document.body.dataset.issue||params.get('slug')||'daily'
 const channel=params.get('channel'),publisher=params.get('parent')
 const nested=widget && parent!==window && /^[a-f0-9]{32}$/.test(channel) && /^https?:\/\/[a-z0-9.-]+(:[0-9]+)?$/i.test(publisher)
 const post=(type,body={})=>{if(nested)parent.postMessage({type:'spoki.'+type,channel,...body},publisher)}
@@ -1793,7 +1802,7 @@ const ctx=()=>({slug:issue.slug,qid:q().id})
 const factText=s=>esc(s).replace(/(\d) (?=\d{3}(?:\D|$)|₽)/g,'$1 ')
 const cash=n=>number(n)+' ₽'
 const pct=n=>n.toLocaleString('ru-RU')+'%'
-const urlFor=slug=>base+'play.html?slug='+slug
+const urlFor=slug=>playURL(slug)
 const glint=`<svg class="glint" aria-hidden="true" width="55" height="22" viewBox="0 0 55 22" fill="currentColor"><path d="M47 0Q47 10 55 11Q47 12 47 22Q46 12 39 11Q46 10 47 0M0 11L33 10V12Z"/></svg>`
 const plate=(id,layer)=>`<canvas class="${layer}" data-drawing="${id}" ${layer==='subject'?'data-art="'+id+'"':''} width="960" height="600" aria-hidden="true"></canvas>`
 const art=id=>`<span class="art art-${id}" style="--tone:${colors[id]}">${plate(id,'sky')}${id==='grove'?plate(id,'far'):''}<span class="object">${plate(id,'subject')}${id==='goat'?plate(id,'jewels'):''}</span></span>`
@@ -1824,7 +1833,7 @@ function more(){
   if(widget)return ''
   return `<section class="more" aria-label="Другие викторины">
   <h2>Другие викторины</h2>
-  <div class="stack">${issue.issues.filter(i=>i.slug!==issue.slug).map(i=>`<a class="teaser" href="./play.html?slug=${i.slug}">
+  <div class="stack">${issue.issues.filter(i=>i.slug!==issue.slug).map(i=>`<a class="teaser" href="${playURL(i.slug)}">
     ${art(i.slug==='kino-pod-yolkoy'?'projector':i.slug==='vyhod-v-svet'?'gum':i.slug==='moda-na-proshloe'?'tv':'goat')}
     <span><strong>${esc(i.title)}</strong><small>${esc(i.teaser)}</small></span>${icon('arrow',24)}</a>`).join('')}</div>
   </section>`
@@ -1876,7 +1885,7 @@ function previous(){
   const item=issue.rounds[n-1]
   return `<aside class="previous" aria-label="Ответ на вопрос ${n}" id="previous">
     <div class="last-head"><strong class="${win?'right':'wrong'}">${icon(win?'check':'close',17)}${verdict(win)}</strong>
-      <span>Вопрос ${n}${simulated?' · Доли смоделированы':''}</span></div>
+      <span>Вопрос ${n}</span></div>
     <div class="last-pair">${item.options.map((o,k)=>{
       const good=k===result.correct
       return `<div class="${good?'right':picked===k?'wrong':''}"><span>${good?icon('check',16):k===picked?icon('close',15):''}${esc(o[0])}</span><b>${pct(result.shares[k])}</b>
@@ -1993,7 +2002,7 @@ function swipeNext(panel,advance){
 function reveal(result,picked,source){
   const item=q(),win=result.correct===picked
   const price=result.prices?'Разница '+cash(Math.abs(result.prices[0]-result.prices[1])):''
-  const note=simulated?'Доли смоделированы':!reader||practice?'Тренировка':result.saved?'':'Учтён первый голос'
+  const note=simulated?'':!reader||practice?'Тренировка':result.saved?'':'Учтён первый голос'
   const final=index===issue.rounds.length-1
   const adExample=item.id==='goat'||item.ad
   root.innerHTML=`<section class="round outcome">
@@ -2037,7 +2046,7 @@ function finish(){
       <button class="action" id="share">${icon('share')}Поделиться</button>
       <button class="outline" id="again">${icon('refresh')}Сыграть ещё раз</button>
     </div>
-    <p class="hint">${simulated&&issue.mode!=='blitz'?'Доли смоделированы. ':''}При повторе меняется только личный счёт.</p>
+    <p class="hint">При повторе меняется только личный счёт.</p>
     <details ${issue.mode==='blitz'?'open':''}><summary>Разбор ответов</summary>
       ${history.map(({result,win,picked},i)=>{
         const item=issue.rounds[i]
@@ -2100,11 +2109,10 @@ const host=document.querySelector('#top')
 const preview=document.body.dataset.preview
 
 const app=base.href.slice(0,-1)
-let current=location.pathname.startsWith('/play/')?location.pathname.split('/')[2]:'daily'
-if(new URLSearchParams(location.search).has('slug'))current=new URLSearchParams(location.search).get('slug')
+const current=document.body.dataset.issue||new URLSearchParams(location.search).get('slug')||'daily'
 let issues
 function menu(){
-  const previewURL=preview+(current!=='daily'?'?slug='+encodeURIComponent(current):'')
+  const previewURL=articleURL(current==='daily'?select('daily').slug:current)
   return `${document.querySelector('#game')?'<button data-archive>'+icon('grid',18)+'Все выпуски</button>':'<a href="'+app+'/play.html">'+icon('grid',18)+'К игре</a>'}
     ${preview?'<a href="'+esc(previewURL)+'">'+icon('book')+'В статье</a>':''}
     <button data-insert>${icon('code')}Встроить</button>
@@ -2158,7 +2166,7 @@ async function allIssues(){
 }
 async function archive(){
   const data=await allIssues()
-  pop('Все выпуски',data.issues.map(i=>`<a class="edition" href="./play.html?slug=${i.slug}"><span>
+  pop('Все выпуски',data.issues.map(i=>`<a class="edition" href="${playURL(i.slug)}"><span>
     <strong>${esc(i.title)}</strong>${i.slug===data.today?'<em>Сегодня</em>':''}
     <small>${esc(i.teaser)}</small></span>${icon('arrow',24)}</a>`).join(''))
 }

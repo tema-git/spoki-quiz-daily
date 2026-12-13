@@ -3,13 +3,12 @@ import {icon,esc,pop,copy,tilt} from './ui.js'
 const isArticle=document.body.classList.contains('magazine')
 const host=document.querySelector('#top')
 const preview=document.body.dataset.preview
-import {base,select} from './demo.js'
+import {base,select,playURL,articleURL} from './demo.js'
 const app=base.href.slice(0,-1)
-let current=location.pathname.startsWith('/play/')?location.pathname.split('/')[2]:'daily'
-if(new URLSearchParams(location.search).has('slug'))current=new URLSearchParams(location.search).get('slug')
+const current=document.body.dataset.issue||new URLSearchParams(location.search).get('slug')||'daily'
 let issues
 function menu(){
-  const previewURL=preview+(current!=='daily'?'?slug='+encodeURIComponent(current):'')
+  const previewURL=articleURL(current==='daily'?select('daily').slug:current)
   return `${document.querySelector('#game')?'<button data-archive>'+icon('grid',18)+'Все выпуски</button>':'<a href="'+app+'/play.html">'+icon('grid',18)+'К игре</a>'}
     ${preview?'<a href="'+esc(previewURL)+'">'+icon('book')+'В статье</a>':''}
     <button data-insert>${icon('code')}Встроить</button>
@@ -63,7 +62,7 @@ async function allIssues(){
 }
 async function archive(){
   const data=await allIssues()
-  pop('Все выпуски',data.issues.map(i=>`<a class="edition" href="./play.html?slug=${i.slug}"><span>
+  pop('Все выпуски',data.issues.map(i=>`<a class="edition" href="${playURL(i.slug)}"><span>
     <strong>${esc(i.title)}</strong>${i.slug===data.today?'<em>Сегодня</em>':''}
     <small>${esc(i.teaser)}</small></span>${icon('arrow',24)}</a>`).join(''))
 }

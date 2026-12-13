@@ -256,7 +256,7 @@ html:has(.magazine){--paper:white;--fg:#0d0c0c;--bar:52px;--journal:Prata,Georgi
     <p>На двоих получается 3 100 ₽ за прокат и десерты. Вход на каток и дорога оплачиваются отдельно.</p>
     <p class="hint">Сверьте расписание и наличие перед поездкой. Бронирования в демоверсии нет.</p>
     <nav class="refs" aria-label="Источники"><a href="https://vdnh.ru/katok/" rel="noreferrer">Каток ВДНХ</a><a href="https://sweetpushkin.ru/shop/" rel="noreferrer">Кафе Пушкинъ</a></nav>
-    <a class="action" href="./play.html?slug=cena-prazdnika">Открыть выпуск</a>
+    <a class="action" href="./ceny/">Открыть выпуск</a>
   </article>
 </main>
 <footer id="foot"></footer>
@@ -278,7 +278,7 @@ const catalog={
     "options": [
      [
       "Ёлочная игрушка",
-      "Коза от TSAR в ЦУМе",
+      "Коза от TSAR · ЦУМ",
       "goat"
      ],
      [
@@ -419,7 +419,7 @@ const catalog={
      ],
      [
       "Шесть игрушек",
-      "Набор Goat Tales в ЦУМе",
+      "Набор Goat Tales · ЦУМ",
       "six"
      ]
     ],
@@ -864,10 +864,13 @@ const catalog={
  }
 }
 
+const routes={"cena-prazdnika": "ceny", "vyhod-v-svet": "afisha", "moda-na-proshloe": "retro", "kino-pod-yolkoy": "kino"}
 // Static showcase only. No network submissions, cookies, accounts or shared totals.
 
 const names=Object.keys(catalog)
-const base=new URL('.',import.meta.url)
+const base=new URL('.',document.baseURI)
+const playURL=slug=>new URL(routes[slug]+'/',base).href
+const articleURL=slug=>new URL('journal/'+(routes[slug]&&routes[slug]!=='ceny'?routes[slug]+'/':''),base).href
 const mskDay=()=>new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Moscow',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date())
 function select(slug){
   const offset=Math.round((Date.parse(mskDay())-Date.parse(epoch))/86400000)
@@ -1661,11 +1664,10 @@ const host=document.querySelector('#top')
 const preview=document.body.dataset.preview
 
 const app=base.href.slice(0,-1)
-let current=location.pathname.startsWith('/play/')?location.pathname.split('/')[2]:'daily'
-if(new URLSearchParams(location.search).has('slug'))current=new URLSearchParams(location.search).get('slug')
+const current=document.body.dataset.issue||new URLSearchParams(location.search).get('slug')||'daily'
 let issues
 function menu(){
-  const previewURL=preview+(current!=='daily'?'?slug='+encodeURIComponent(current):'')
+  const previewURL=articleURL(current==='daily'?select('daily').slug:current)
   return `${document.querySelector('#game')?'<button data-archive>'+icon('grid',18)+'Все выпуски</button>':'<a href="'+app+'/play.html">'+icon('grid',18)+'К игре</a>'}
     ${preview?'<a href="'+esc(previewURL)+'">'+icon('book')+'В статье</a>':''}
     <button data-insert>${icon('code')}Встроить</button>
@@ -1719,7 +1721,7 @@ async function allIssues(){
 }
 async function archive(){
   const data=await allIssues()
-  pop('Все выпуски',data.issues.map(i=>`<a class="edition" href="./play.html?slug=${i.slug}"><span>
+  pop('Все выпуски',data.issues.map(i=>`<a class="edition" href="${playURL(i.slug)}"><span>
     <strong>${esc(i.title)}</strong>${i.slug===data.today?'<em>Сегодня</em>':''}
     <small>${esc(i.teaser)}</small></span>${icon('arrow',24)}</a>`).join(''))
 }

@@ -245,7 +245,7 @@ html:has(.magazine){--paper:white;--fg:#0d0c0c;--bar:52px;--journal:Prata,Georgi
 <body class="magazine" data-app="" data-issue="cena-prazdnika">
 <header id="top"></header>
 <main>
-  <a class="film" href="?slug=kino-pod-yolkoy#quiz" aria-label="Сыграть в блиц «Кино под ёлкой»">
+  <a class="film" href="./journal/kino/#quiz" aria-label="Сыграть в блиц «Кино под ёлкой»">
     <canvas width="3000" height="440" aria-hidden="true"></canvas>
     <span><b>Кино под ёлкой</b>Пять фильмов, которые мы смотрим каждый декабрь<em>Пройти блиц</em></span>
   </a>
@@ -281,7 +281,7 @@ html:has(.magazine){--paper:white;--fg:#0d0c0c;--bar:52px;--journal:Prata,Georgi
 ;(()=>{
   const anchor=document.currentScript
   if(!anchor||!/^https?:$/.test(location.protocol))return
-  const url=new URL('./widget.html',location.href)
+  const url=new URL('./widget.html',document.baseURI)
   const channel=Array.from(crypto.getRandomValues(new Uint8Array(16)),n=>n.toString(16).padStart(2,'0')).join('')
   const query=new URLSearchParams(location.search).get('slug')
   const type=anchor.dataset.quiz||'daily'
@@ -378,7 +378,7 @@ const catalog={
     "options": [
      [
       "Ёлочная игрушка",
-      "Коза от TSAR в ЦУМе",
+      "Коза от TSAR · ЦУМ",
       "goat"
      ],
      [
@@ -519,7 +519,7 @@ const catalog={
      ],
      [
       "Шесть игрушек",
-      "Набор Goat Tales в ЦУМе",
+      "Набор Goat Tales · ЦУМ",
       "six"
      ]
     ],
@@ -964,10 +964,13 @@ const catalog={
  }
 }
 
+const routes={"cena-prazdnika": "ceny", "vyhod-v-svet": "afisha", "moda-na-proshloe": "retro", "kino-pod-yolkoy": "kino"}
 // Static showcase only. No network submissions, cookies, accounts or shared totals.
 
 const names=Object.keys(catalog)
-const base=new URL('.',import.meta.url)
+const base=new URL('.',document.baseURI)
+const playURL=slug=>new URL(routes[slug]+'/',base).href
+const articleURL=slug=>new URL('journal/'+(routes[slug]&&routes[slug]!=='ceny'?routes[slug]+'/':''),base).href
 const mskDay=()=>new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Moscow',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date())
 function select(slug){
   const offset=Math.round((Date.parse(mskDay())-Date.parse(epoch))/86400000)
@@ -1761,11 +1764,10 @@ const host=document.querySelector('#top')
 const preview=document.body.dataset.preview
 
 const app=base.href.slice(0,-1)
-let current=location.pathname.startsWith('/play/')?location.pathname.split('/')[2]:'daily'
-if(new URLSearchParams(location.search).has('slug'))current=new URLSearchParams(location.search).get('slug')
+const current=document.body.dataset.issue||new URLSearchParams(location.search).get('slug')||'daily'
 let issues
 function menu(){
-  const previewURL=preview+(current!=='daily'?'?slug='+encodeURIComponent(current):'')
+  const previewURL=articleURL(current==='daily'?select('daily').slug:current)
   return `${document.querySelector('#game')?'<button data-archive>'+icon('grid',18)+'Все выпуски</button>':'<a href="'+app+'/play.html">'+icon('grid',18)+'К игре</a>'}
     ${preview?'<a href="'+esc(previewURL)+'">'+icon('book')+'В статье</a>':''}
     <button data-insert>${icon('code')}Встроить</button>
@@ -1819,7 +1821,7 @@ async function allIssues(){
 }
 async function archive(){
   const data=await allIssues()
-  pop('Все выпуски',data.issues.map(i=>`<a class="edition" href="./play.html?slug=${i.slug}"><span>
+  pop('Все выпуски',data.issues.map(i=>`<a class="edition" href="${playURL(i.slug)}"><span>
     <strong>${esc(i.title)}</strong>${i.slug===data.today?'<em>Сегодня</em>':''}
     <small>${esc(i.teaser)}</small></span>${icon('arrow',24)}</a>`).join(''))
 }
@@ -1898,13 +1900,13 @@ $('#after').textContent=selected.after
 $('#story-end').textContent=selected.end
 if(selected.category){$('#category').textContent=selected.category[0];$('#category').href='https://moskvichka.ru/articles/'+selected.category[1]}
 if(id==='kino-pod-yolkoy'){
-  $('.film').href='?slug=cena-prazdnika#quiz'
+  $('.film').href=articleURL('cena-prazdnika')+'#quiz'
   $('.film').setAttribute('aria-label','Сыграть в «Цену праздника»')
   $('.film span').innerHTML='<b>Цена праздника</b>Пять неожиданных пар и десять ценников<em>Сыграть</em>'
 }
 $('.further strong').insertAdjacentHTML('beforeend',icon('arrow',21))
 $('.skip').insertAdjacentHTML('beforeend',icon('arrow',20))
-const shareUrl=encodeURIComponent(location.href.split('#')[0])
+const shareUrl=encodeURIComponent(articleURL(id))
 $('#tg').href='https://t.me/share/url?url='+shareUrl
 $('#vk').href='https://vk.com/share.php?url='+shareUrl
 $('#copy-story').innerHTML=icon('link',24)
@@ -1919,7 +1921,7 @@ $('#copy-story').onclick=async e=>{
     field.value=decodeURIComponent(shareUrl);field.select()
   }
 }
-const renderLinks=ids=>ids.map(slug=>`<a class="edition" href="?slug=${slug}#quiz"><span><strong>${stories[slug].name}</strong><small>${stories[slug].tag}</small></span>${icon('arrow')}</a>`).join('')
+const renderLinks=ids=>ids.map(slug=>`<a class="edition" href="${articleURL(slug)}#quiz"><span><strong>${stories[slug].name}</strong><small>${stories[slug].tag}</small></span>${icon('arrow')}</a>`).join('')
 $('#topics').onclick=()=>pop('Викторины',renderLinks(Object.keys(stories)))
 $('#find').onclick=()=>{
   const dialog=pop('Найти викторину','<label>Тема или название<input id="term" type="search" placeholder="Например, кино"></label><div id="matches" aria-live="polite"></div>')
@@ -1934,7 +1936,7 @@ $('#find').onclick=()=>{
 const links=$('.related')
 for(const slug of others){
   const {art,name,tag}=stories[slug]
-  links.insertAdjacentHTML('beforeend',`<a href="?slug=${slug}#quiz"><span class="print" style="background:${colors[art]}"><canvas width="720" height="450" aria-hidden="true"></canvas></span><strong>${name}${icon('arrow')}</strong><small>${tag}</small></a>`)
+  links.insertAdjacentHTML('beforeend',`<a href="${articleURL(slug)}#quiz"><span class="print" style="background:${colors[art]}"><canvas width="720" height="450" aria-hidden="true"></canvas></span><strong>${name}${icon('arrow')}</strong><small>${tag}</small></a>`)
   const link=links.lastElementChild
   const canvas=link.querySelector('canvas')
   draw(canvas,art,'subject')

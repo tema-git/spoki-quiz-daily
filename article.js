@@ -28,7 +28,7 @@ const stories={
     after:'С чего начать киномарафон',end:'Попробуйте посмотреть подряд «Карнавальную ночь» и «Зигзаг удачи». Эльдар Рязанов снял эти новогодние комедии с разницей в двенадцать лет. Любопытно сравнить, что за это время изменилось в привычке встречать праздник с коллегами.'
   }
 }
-import {select} from './demo.js'
+import {select,articleURL} from './demo.js'
 let id=document.body.dataset.issue
 try{id=select(new URLSearchParams(location.search).get('slug')||id).slug}catch{}
 const selected=stories[id]||stories['cena-prazdnika']
@@ -40,13 +40,13 @@ $('#after').textContent=selected.after
 $('#story-end').textContent=selected.end
 if(selected.category){$('#category').textContent=selected.category[0];$('#category').href='https://moskvichka.ru/articles/'+selected.category[1]}
 if(id==='kino-pod-yolkoy'){
-  $('.film').href='?slug=cena-prazdnika#quiz'
+  $('.film').href=articleURL('cena-prazdnika')+'#quiz'
   $('.film').setAttribute('aria-label','Сыграть в «Цену праздника»')
   $('.film span').innerHTML='<b>Цена праздника</b>Пять неожиданных пар и десять ценников<em>Сыграть</em>'
 }
 $('.further strong').insertAdjacentHTML('beforeend',icon('arrow',21))
 $('.skip').insertAdjacentHTML('beforeend',icon('arrow',20))
-const shareUrl=encodeURIComponent(location.href.split('#')[0])
+const shareUrl=encodeURIComponent(articleURL(id))
 $('#tg').href='https://t.me/share/url?url='+shareUrl
 $('#vk').href='https://vk.com/share.php?url='+shareUrl
 $('#copy-story').innerHTML=icon('link',24)
@@ -61,7 +61,7 @@ $('#copy-story').onclick=async e=>{
     field.value=decodeURIComponent(shareUrl);field.select()
   }
 }
-const renderLinks=ids=>ids.map(slug=>`<a class="edition" href="?slug=${slug}#quiz"><span><strong>${stories[slug].name}</strong><small>${stories[slug].tag}</small></span>${icon('arrow')}</a>`).join('')
+const renderLinks=ids=>ids.map(slug=>`<a class="edition" href="${articleURL(slug)}#quiz"><span><strong>${stories[slug].name}</strong><small>${stories[slug].tag}</small></span>${icon('arrow')}</a>`).join('')
 $('#topics').onclick=()=>pop('Викторины',renderLinks(Object.keys(stories)))
 $('#find').onclick=()=>{
   const dialog=pop('Найти викторину','<label>Тема или название<input id="term" type="search" placeholder="Например, кино"></label><div id="matches" aria-live="polite"></div>')
@@ -76,7 +76,7 @@ $('#find').onclick=()=>{
 const links=$('.related')
 for(const slug of others){
   const {art,name,tag}=stories[slug]
-  links.insertAdjacentHTML('beforeend',`<a href="?slug=${slug}#quiz"><span class="print" style="background:${colors[art]}"><canvas width="720" height="450" aria-hidden="true"></canvas></span><strong>${name}${icon('arrow')}</strong><small>${tag}</small></a>`)
+  links.insertAdjacentHTML('beforeend',`<a href="${articleURL(slug)}#quiz"><span class="print" style="background:${colors[art]}"><canvas width="720" height="450" aria-hidden="true"></canvas></span><strong>${name}${icon('arrow')}</strong><small>${tag}</small></a>`)
   const link=links.lastElementChild
   const canvas=link.querySelector('canvas')
   draw(canvas,art,'subject')

@@ -150,7 +150,7 @@ button.choice.chosen{outline:3px solid var(--fg);outline-offset:-3px}
  .label strong{font-size:clamp(18px,4.4vw,22px);line-height:1.12;display:block;text-wrap:balance}
  .label small{font-size:14px;line-height:1.3;margin-top:6px;text-wrap:balance}
  .choice>.art{margin:0;width:100%;overflow:hidden}
- .choice>.art .object{width:118%;margin:0 -9%}
+ .choice>.art .object{width:128%;margin:0 -14%}
  .or{width:44px;height:44px;top:24%;font-size:18px}
  .more{margin-top:32px;padding-top:21px}
  .more h2{font-size:32px;margin-bottom:11px}
@@ -177,8 +177,10 @@ button.choice.chosen{outline:3px solid var(--fg);outline-offset:-3px}
 }
 
 @media(max-width:680px){
- .choice>.art-grove .object,.choice>.art-grove .far{width:111%;margin:0 -5.5%}
- .choice>.art{aspect-ratio:4/3;display:flex;align-items:center}
+ .choice>.art-grove .object,.choice>.art-grove .far{width:116%;margin:auto -8%}
+ .choice>:is(.art-gum,.art-ship,.art-cylinder,.art-fir) .object{width:121%;margin:0 -10.5%}
+ .choice>.art-house .object{width:118%;margin:0 -9%}
+ .choice>.art{aspect-ratio:11/9;display:flex;align-items:center}
  .choice>.art .object{flex-shrink:0}
  .choice .caption{padding-top:8px}
 }
@@ -209,7 +211,7 @@ button.choice.chosen{outline:3px solid var(--fg);outline-offset:-3px}
  .choice .circle{display:none}
 }
 @media(max-width:680px){
- .choice>.art-goat .object{width:122%;margin:0 -11%}
+ .choice>.art-goat .object{width:132%;margin:0 -16%}
  .round.outcome,.embedded .round.outcome{padding-top:12px}
  .round.fast,.embedded .round.fast{padding-top:12px}
  .outcome .mast.compact h1,.fast .mast.compact h1{font-size:clamp(31px,9.6vw,41px);margin:2px 0 0}
@@ -244,5 +246,9 @@ button.choice.chosen{outline:3px solid var(--fg);outline-offset:-3px}
  .next .progress{min-width:96px}.next{gap:6px}.next .action{padding:0 10px}
  .last-pair>div{align-items:start;flex-direction:column;justify-content:space-between}
  .previous .last-head{align-items:start}
+}
+@media(max-width:356px){
+ .art-projector~.caption,.art-projector~.result-caption{padding-inline:4px}
+ .art-projector~.caption .label strong,.art-projector~.result-caption>strong{font-size:16px;letter-spacing:-.047em}
 }
 @media(max-width:335px){.next .action svg{display:none}.next .action{padding:0 8px;flex:1}.next .progress{min-width:0}}
