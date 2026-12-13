@@ -10,9 +10,9 @@
 .story article>p:not(.hint){font:500 23px/1.45 Georgia,"Times New Roman",serif;margin:18px auto}
 .slot{border-block:1px solid var(--border);margin:38px auto;padding:16px 0;scroll-margin-top:var(--bar)}
 .story nav{margin:24px 0}
-.story nav a{display:flex;justify-content:space-between;transition:color .2s,padding .3s}
-.story nav a:after{content:'';width:22px;height:22px;background:currentColor;clip-path:polygon(13% 81%,74% 20%,24% 20%,24% 12%,88% 12%,88% 76%,80% 76%,80% 26%,19% 87%);margin-right:8px;transition:transform .25s}
-.story nav a:is(:hover,:focus-visible):after{transform:rotate(45deg)}
+.story nav:not(.refs) a{display:flex;justify-content:space-between;transition:color .2s,padding .3s}
+.story nav:not(.refs) a:after{content:'';width:22px;height:22px;background:currentColor;clip-path:polygon(13% 81%,74% 20%,24% 20%,24% 12%,88% 12%,88% 76%,80% 76%,80% 26%,19% 87%);margin-right:8px;transition:transform .25s}
+.story nav:not(.refs) a:is(:hover,:focus-visible):after{transform:rotate(45deg)}
 .story h2{margin-top:32px}
 .plates{display:flex;justify-content:center;margin:40px 0}
 .plates canvas{width:40%;border-radius:16px;rotate:-6deg;transition:transform .3s;transform:translate(var(--x,0),var(--y,0)) rotate(var(--turn,0deg))}

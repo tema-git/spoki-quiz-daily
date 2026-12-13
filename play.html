@@ -98,12 +98,24 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#312d32;color:white;m
 @media(max-width:345px){.brand{font-size:14px}#contacts span{padding:0 10px}}
 
 
+.refs{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);align-items:stretch;gap:12px;margin-top:13px}
+.refs a{font:500 16px/1.17 Golos,Arial,sans-serif;letter-spacing:-.015em;display:flex;justify-content:center;align-items:center;gap:7px;text-align:center;text-wrap:balance;min-height:46px;border-radius:9px;background:var(--fg);color:#fff;padding:9px 13px;transition:background .23s}
+.refs a:hover,.refs a:focus-visible{background:#494046;color:#fff}
+.refs a::selection,.refs a *::selection{color:#ffe187}
+.refs span{min-width:0;overflow-wrap:anywhere}
+@media(max-width:680px){
+ .refs{margin-top:10px;gap:10px}
+ .refs a{padding:9px 6px;min-height:45px;gap:3px}
+ .refs .icon{width:16px}
+ .look .refs{display:flex;align-items:stretch;flex-direction:column}
+}
+
 </style>
   <style>
 #game{width:min(948px,92vw);margin:0 auto;--enter:0;--step:1;--green:#136247}
 .round{padding-top:clamp(26px,4vh,48px);text-align:center}
 .mast{position:relative}
-.kicker,.under,.refs,.flag,.readers,.summary,.track,.next,.mini,.sum,.controls,.pair,.caption,#rules,.question,.circle,.ad,.ad a,.refs a,.medal,.teaser{display:flex;align-items:center}
+.kicker,.summary,.track,.next,.sum,.controls,.pair,.caption,#rules,.question,.circle,.ad,.ad a,.medal,.teaser{display:flex;align-items:center}
 .kicker{justify-content:center;gap:13px;font-weight:600;font-size:14px;line-height:22px;color:var(--red);text-transform:uppercase;letter-spacing:.15em}
 .glint:last-child{rotate:180deg}
 .mast h1{margin:8px 0 0;line-height:.98;font-size:clamp(74px,7.55vw,100px);letter-spacing:-.048em}
@@ -124,7 +136,7 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#312d32;color:white;m
 .pair{position:relative;gap:22px;align-items:stretch}
 .choice{--sign:-1;position:relative;display:flex;flex-direction:column;min-width:0;flex:1;isolation:isolate;overflow:hidden;border-radius:20px;text-align:left;transition:box-shadow .2s}
 .choice:nth-child(2){--sign:1}
-.choice:not(.revealed){background:var(--tone)}
+.choice{background:var(--tone)}
 .art{display:block;position:relative;width:100%;background-color:var(--tone);isolation:isolate;overflow:hidden}
 .choice>.art{overflow:hidden;pointer-events:none}
 canvas{display:block;width:100%;height:auto}
@@ -149,7 +161,6 @@ button.choice[aria-disabled=true]{cursor:wait}
 button.choice.chosen{outline:3px solid var(--fg);outline-offset:-3px}
 .error,#error:not(:empty){margin:12px 0}
 .or{position:absolute;left:50%;top:44%;translate:-50% -50%;border-radius:50%;background:var(--paper);display:grid;place-content:center;width:70px;height:70px;font:italic 25px/1 Georgia,serif;letter-spacing:-.05em;pointer-events:none}
-.under{justify-content:center;gap:8px;color:var(--soft);font-size:14px;min-height:22px;margin-top:20px}
 .practice,.repeat-note{font-size:15px;color:var(--soft);margin:10px 0}
 .practice{margin:-6px 0 15px}
 .more{border-top:1px solid var(--border);margin-top:48px;padding-top:26px;overflow:clip;padding-bottom:5px}
@@ -165,31 +176,41 @@ button.choice.chosen{outline:3px solid var(--fg);outline-offset:-3px}
 .teaser .icon{margin-left:auto;margin-right:6px}
 .teaser:focus-visible{outline-offset:-2px}
 .mast.compact h1{font-size:clamp(42px,4vw,61px);margin-top:5px}
-#verdict{margin:20px auto 0;max-width:100%}
-#verdict span{font-weight:420}
-.readers{justify-content:space-between;margin:23px 0 10px;font-size:16px;font-weight:500}
-.revealed{padding:18px 24px 22px;border:1.5px solid var(--border);border-radius:16px;overflow:visible;background:#fff}
-.good{background:#f1f7f2;border-color:#65937f}
-.mini{gap:16px;margin-bottom:12px;line-height:1.2;min-height:70px}
-.mini .art{height:auto;width:98px;flex:none;border-radius:10px}
-.mini strong{font-size:18px;font-weight:510;letter-spacing:-.015em}
-.mini b{display:block;font-size:25px;font-weight:600;letter-spacing:-.04em;margin-top:5px}
-.flag{gap:5px;font-size:15px;color:var(--soft);margin-top:auto;line-height:1.2}
-.flag:has(.close){color:#ad1e2d}
-.good .flag{color:var(--green);font-weight:600}
-.sum{justify-content:space-between;margin:11px 0 8px;font-size:16px;line-height:1.1}
-.sum strong{font-size:23px;letter-spacing:-.04em;font-weight:550}
-.line{width:100%;background:#0001;height:7px;border-radius:6px}
-.line i{height:100%;display:block;background:#80747b;border-radius:6px;animation:tally .6s ease-out;transform-origin:left}
-.good .line i{background:var(--green)}
+#verdict{max-width:100%;margin:15px auto 20px;display:flex;align-items:center;justify-content:center;gap:14px;font-size:27px;font-weight:600}
+#verdict span{font-size:.79em;font-weight:460;color:var(--fg);border-left:1px solid var(--border);padding-left:14px}
+.right{color:var(--green)}
+.wrong{color:#aa1532}
+.revealed{--ink:#5d5660;--edge:#17122124;background:#fff;border-radius:18px}
+.revealed.good{--ink:var(--green);--edge:#187250}
+.revealed.mine:not(.good){--ink:#ae273a;--edge:#b44d60}
+.revealed:after{content:'';position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 0 1.5px var(--edge);border-radius:inherit}
+.badge{position:absolute;display:grid;place-items:center;top:12px;left:12px;background:var(--ink);color:white;width:32px;height:32px;border-radius:50%;box-shadow:0 0 0 2px #fff9}
+.result-caption{padding:14px 22px 18px;display:flex;align-content:start;flex-direction:column;flex:1;min-width:0}
+.result-caption>strong{font-size:clamp(19px,1.8vw,23px);line-height:1.14;font-weight:530;letter-spacing:-.03em;text-wrap:balance;overflow-wrap:anywhere;flex:1}
+.price{font-size:clamp(21px,2vw,26px);letter-spacing:-.035em;line-height:1.23;font-weight:620;margin-top:6px}
+.sum{justify-content:space-between;gap:14px;margin-top:12px;line-height:1.1;color:var(--ink)}
+.sum strong{font-size:20px;letter-spacing:-.04em;font-weight:580}
+.line{flex:1;background:#0001;height:6px;border-radius:6px}
+.line i{height:100%;display:block;background:var(--ink);border-radius:6px;animation:tally .5s ease-out;transform-origin:left}
 @keyframes tally{from{transform:scaleX(.01)}}
-.explanation{margin:21px auto 0;text-align:left}
-.explanation>p{font-size:20px;line-height:1.38;max-width:800px;text-wrap:pretty}
-.refs{flex-wrap:wrap;gap:0 18px;margin-top:9px;color:var(--soft);font-size:14px}
-.refs a{gap:4px;text-decoration:underline;text-decoration-color:#999;text-underline-offset:4px;min-height:35px;color:var(--fg);font-size:16px}
-.refs a:hover{color:var(--red)}
-.next{margin-top:20px;padding-top:20px;border-top:1px solid var(--border);justify-content:space-between}
-.next .action{font-size:17px;min-height:52px}
+.outcome{touch-action:pan-y pinch-zoom}
+.outcome .refs{gap:22px}
+.outcome .repeat-note{font-size:14px;line-height:1.35;margin:11px 0 0}
+.next{margin-top:14px;padding-top:14px;border-top:1px solid var(--border);justify-content:space-between;gap:12px}
+.next .action{font-size:17px;min-height:49px}
+.previous{margin:17px auto 10px;background:#f3f0ea;padding:11px 19px 15px;text-align:left;border-radius:12px;max-width:690px}
+.previous .last-head{display:flex;align-items:center;justify-content:space-between;gap:4px;font-size:14px;color:#625c58}
+.last-head strong{display:inline-flex;gap:4px;align-items:center;font-size:16px;font-weight:620}
+.last-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin:6px 0 0}
+.last-pair>div{display:flex;align-items:center;justify-content:space-between;gap:5px;position:relative;padding-bottom:8px;font-size:16px;line-height:1.2}
+.last-pair span{min-width:0;overflow-wrap:anywhere;display:flex;gap:4px;align-items:center}
+.last-pair b{font-weight:570}
+.last-pair i,.last-pair>div:before{content:'';position:absolute;bottom:0;left:0;width:100%;height:4px;background:#19141018;border-radius:5px}
+.last-pair i{background:currentColor;animation:tally .4s ease-out;transform-origin:left}
+.fast .question{margin-top:16px}
+.final .previous{margin-bottom:15px}
+.look .refs{margin-top:15px}
+.look .right .icon{margin-right:4px}
 .ad{justify-content:space-between;gap:12px;text-align:left;padding:14px 22px;background:#f2ede4;border-radius:14px;margin:4px auto 16px}
 .ad small,.ad strong{display:block}
 .ad small{font-size:14px;color:#615657}
@@ -221,7 +242,6 @@ button.choice.chosen{outline:3px solid var(--fg);outline-offset:-3px}
  .question:has(h2.long) .controls,.question:has(#explain:not([hidden])) .controls{position:static;translate:none}
  .question:has(h2.long){margin-top:14px}
  .question h2.long{max-width:94%;margin-top:12px}
- .revealed{padding:16px}.mini{gap:11px}.mini .art{width:76px}.mini strong{font-size:16px}.mini b{font-size:21px}
  .teaser{gap:12px}.stack{gap:18px}.teaser small{font-size:14px}.teaser strong{font-size:18px}
  .medal{gap:18px}
 }
@@ -245,9 +265,7 @@ button.choice.chosen{outline:3px solid var(--fg);outline-offset:-3px}
  .label small{font-size:14px;line-height:1.3;margin-top:6px;text-wrap:balance}
  .choice>.art{margin:0;width:100%;overflow:hidden}
  .choice>.art .object{width:118%;margin:0 -9%}
- .circle{width:41px;height:41px;margin-top:auto}
  .or{width:44px;height:44px;top:24%;font-size:18px}
- .under{font-size:14px;margin-top:16px}
  .more{margin-top:32px;padding-top:21px}
  .more h2{font-size:32px;margin-bottom:11px}
  .stack{grid-template-columns:1fr;gap:4px}
@@ -255,23 +273,13 @@ button.choice.chosen{outline:3px solid var(--fg);outline-offset:-3px}
  .ad{display:block;padding:12px 15px 6px;margin-top:0}.ad strong{font-size:17px}
  .mast.compact h1{font-size:39px;line-height:1}
  .mast.compact .kicker{font-size:14px}
- #verdict{font-size:23px;margin:14px 0}
- .readers{margin:12px 0 9px;font-size:14px}
- .revealed{padding:12px}.mini{display:block;min-height:auto;margin-bottom:10px}
- .mini .art{width:72px;margin-bottom:9px}.mini b{font-size:20px}
- .sum{flex-wrap:wrap;gap:4px;font-size:14px}.sum strong{font-size:19px}
- .flag{font-size:14px;gap:3px}.flag .icon{width:16px}
- .explanation{margin-top:14px}
- .explanation>p{font-size:17px;line-height:1.38}
- .refs{gap:0 12px}.refs span{width:100%}.refs a{font-size:16px;min-height:38px}
- .next{margin-top:9px;padding-top:13px}.next .action{padding:0 15px;font-size:16px}
  .practice,.repeat-note{font-size:14px}
  .medal{gap:8px;margin:30px 0}.medal h2{font-size:clamp(53px,13vw,77px)}
  .final .group{flex-direction:column}.final .group button{min-width:216px}
  .final p{font-size:17px}.final .hint{font-size:14px}
  .embedded .mast:not(.compact) h1{font-size:clamp(41px,12vw,60px)}
 }
-@media(max-width:375px){.pair{gap:10px}.or{width:36px;height:36px;font-size:16px;top:20%}.label strong{font-size:17px}.caption{padding:12px 6px}.mini strong{font-size:16px}.mini b{font-size:18px}.revealed{padding:10px}.next{flex-wrap:wrap;gap:13px;justify-content:center}.next .action{width:100%}.medal .art{width:21%}.medal h2{font-size:46px}.flag{min-height:34px}.label small{overflow-wrap:anywhere}}
+@media(max-width:375px){.pair{gap:10px}.or{width:36px;height:36px;font-size:16px;top:20%}.label strong{font-size:17px}.caption{padding:12px 6px}.medal .art{width:21%}.medal h2{font-size:46px}.label small{overflow-wrap:anywhere}}
 @media(max-width:680px){
  .mast:not(.compact) h1{font-size:clamp(57px,15vw,76px)}
  .mast:not(.compact) h1.longer{font-size:clamp(40px,11vw,63px)}
@@ -286,7 +294,6 @@ button.choice.chosen{outline:3px solid var(--fg);outline-offset:-3px}
  .choice>.art-grove .object,.choice>.art-grove .far{width:111%;margin:0 -5.5%}
  .choice>.art{aspect-ratio:4/3;display:flex;align-items:center}
  .choice>.art .object{flex-shrink:0}
- .mini strong{display:block;min-height:2.4em}
  .choice .caption{padding-top:8px}
 }
 
@@ -300,34 +307,59 @@ button.choice.chosen{outline:3px solid var(--fg);outline-offset:-3px}
 @media(min-width:681px) and (max-width:930px){.teaser{flex-direction:column;align-items:start;position:relative}.teaser .art{width:100%}.teaser .icon{display:none}}
 @media(max-width:680px){.mast:not(.compact) h1,.embedded .mast:not(.compact) h1{font-size:clamp(36px,11vw,68px)}.embedded .mast:not(.compact) h1.longer{font-size:clamp(33px,10.1vw,61px)}.mast.compact h1{font-size:clamp(32px,10vw,42px)}.art .far{left:0;right:auto}.teaser{min-height:96px}}
 @media(hover:none){button.choice:active{--zoom:1.035}button.choice:hover:not(:active){--zoom:1}}
-.product{display:flex;gap:10px 16px;align-items:center;flex-wrap:wrap;justify-content:space-between;border-block:1px solid var(--border);padding:13px 0;margin:13px 0 6px;font-size:17px;font-weight:550}
-.product small{display:block;font-size:14px;color:var(--soft);font-weight:400}
-.product a{display:flex;align-items:center;justify-content:center;gap:9px;background:var(--fg);border-radius:4px;color:#fff;font-size:16px;min-height:44px;padding:0 14px;transition:background .22s}
-.product a:hover,.product a:focus-visible{background:var(--red)}.product a::selection{color:var(--gold,#ffd685)}
-@media(max-width:430px){.product a{width:100%}}
 .art-goat{background:radial-gradient(ellipse at 54% 42%,#fff6ee 0,#f7e1df 69%)}
 .art-goat .object{transform-origin:50% 0}
 .choice>.art-goat .object{transition:transform .65s cubic-bezier(.18,.95,.38,1.37)}
 .art .jewels{mask-image:linear-gradient(115deg,transparent 12%,#000 33%,#000 44%,transparent 88%);mask-size:175% 100%;mask-position:var(--spotX,40%) 50%;transition:mask-position .27s,opacity .3s}
 
 
-@media(max-width:680px){
- .embedded .round.outcome{padding-top:7px}
- .embedded .outcome .mast.compact h1{font-size:31px;margin:4px 0 0}
- .outcome #verdict{margin:11px 0 13px}
- .embedded .outcome .mast .kicker{display:none}
- .choice>.art-goat .object{width:122%;margin:0 -11%}
- .choice>.art-goat .object{margin-top:0}
- .outcome .product{display:grid;grid-template-columns:1fr auto;margin-top:8px;padding:9px 0;gap:8px;font-size:16px}
- .outcome .product a{padding:0 10px;font-size:16px;gap:4px}
- .outcome .refs{margin-top:4px;justify-content:space-between}
- .outcome .refs span{width:auto}
- .outcome .repeat-note{margin-bottom:0}
- .outcome .explanation{margin-top:10px}
- .outcome .next{margin-top:7px;padding-top:10px}
- .outcome .next .action{min-height:46px}
+
+
+@media(max-width:850px){
+ .outcome .refs{gap:14px}
+ .result-caption{padding:14px 16px}
 }
-@media(max-width:355px){.outcome .product{display:flex}.outcome .product span{width:100%;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:2px}}
+@media(max-width:680px),(hover:none) and (pointer:coarse){
+ .choice .circle{display:none}
+}
+@media(max-width:680px){
+ .choice>.art-goat .object{width:122%;margin:0 -11%}
+ .round.outcome,.embedded .round.outcome{padding-top:12px}
+ .round.fast,.embedded .round.fast{padding-top:12px}
+ .outcome .mast.compact h1,.fast .mast.compact h1{font-size:clamp(31px,9.6vw,41px);margin:2px 0 0}
+ .outcome .mast .kicker,.fast .mast .kicker{display:none}
+ #verdict{font-size:22px;margin:10px 0 14px;gap:10px}
+ #verdict span{padding-left:10px;font-size:17px}
+ .choice.revealed{border-radius:15px}
+ .result-caption{padding:10px 12px 13px;text-align:center}
+ .result-caption>strong{font-size:clamp(16px,4.4vw,19px);display:grid;place-items:center;font-weight:545;min-height:2.28em}
+ .badge{top:8px;left:8px;width:24px;height:24px}
+ .badge svg{width:16px;height:16px}
+ .price{font-size:20px;margin-top:4px}
+ .sum{margin-top:9px;gap:8px}.sum strong{font-size:17px}.line{height:5px}
+ .outcome .repeat-note{margin-top:9px}
+ .next{margin-top:11px;padding-top:12px}
+ .next .action{min-height:46px;font-size:16px;padding:0 15px;gap:6px}
+ .previous{margin:12px 0 8px;padding:9px 11px 13px;line-height:1.25}
+ .last-pair{gap:12px;margin-top:7px}
+ .last-pair>div{font-size:14px;gap:3px;align-items:end;flex-wrap:wrap}
+ .last-pair span{font-size:14px;letter-spacing:-.02em;gap:2px}
+ .last-pair .icon{width:15px}
+ .last-pair b{font-size:15px}
+ .previous .last-head span{text-align:right;font-size:14px}
+ .fast .question,.fast .question:has(h2.long){margin-top:6px}
+ .look{font-size:16px}
+}
+@media(max-width:375px){
+ .result-caption{padding:9px 8px 12px}
+ .badge{top:7px;left:7px;width:22px;height:22px}
+ .sum{gap:6px}.sum strong{font-size:16px}.price{font-size:18px}
+ .outcome .refs{gap:10px}
+ .next .progress{min-width:96px}.next{gap:6px}.next .action{padding:0 10px}
+ .last-pair>div{align-items:start;flex-direction:column;justify-content:space-between}
+ .previous .last-head{align-items:start}
+}
+@media(max-width:335px){.next .action svg{display:none}.next .action{padding:0 8px;flex:1}.next .progress{min-width:0}}
 
 </style>
 </head>
@@ -346,7 +378,7 @@ const catalog={
   "title": "Цена праздника",
   "checked": "2026-12-13",
   "teaser": "Угадайте, что дороже в предновогодней Москве.",
-  "rule": "В каждой паре выберите то, что стоит дороже. Сравниваем цены конкретных предложений без доставки на дату проверки.",
+  "rule": "В каждой паре выберите то, что стоит дороже. Цены указаны без доставки.",
   "rounds": [
    {
     "id": "goat",
@@ -370,11 +402,11 @@ const catalog={
     "fact": "Подвеска с позолотой стоит 34 800 ₽. Восемь елей по 4 300 ₽ обойдутся в 34 400 ₽.",
     "refs": [
      [
-      "ЦУМ · Goat",
+      "ЦУМ",
       "https://www.tsum.ru/product/7139590-elochnaya-igrushka-goat-tsar-rozovyi/"
      ],
      [
-      "Ёлки Едут · ель",
+      "Ёлки Едут",
       "https://elkiedut.ru/russkaya-elka-175-200-sm/"
      ]
     ],
@@ -474,11 +506,11 @@ const catalog={
     "fact": "Пихта дороже самого доступного билета. Но за место в VIP-зале просят 85 000 ₽, и тогда дерево уступает ровно сотню.",
     "refs": [
      [
-      "Ёлки Едут · Premium",
+      "Ёлки Едут",
       "https://elkiedut.ru/"
      ],
      [
-      "Флотилия «Рэдиссон Ройал»",
+      "Флотилия",
       "https://www.radisson-cruise.ru/news/492/"
      ]
     ],
@@ -510,7 +542,7 @@ const catalog={
       "https://caviar.ru/"
      ],
      [
-      "ЦУМ · Goat Tales",
+      "ЦУМ",
       "https://www.tsum.ru/product/7143280-nabor-iz-6-ti-elochnykh-igrushek-goat-tales-tsar-raznotcvetnyi/"
      ]
     ],
@@ -548,7 +580,7 @@ const catalog={
       "https://msk.kassir.ru/teatr/uslyishat-onegina"
      ],
      [
-      "Москвичка · афиша",
+      "Афиша",
       "https://moskvichka.ru/article/events/antichnye-bogi-sovetskie-utopii-i-tihaya-zhizn-kulturnye-plany-na-dekabr"
      ]
     ]
@@ -572,11 +604,11 @@ const catalog={
     "fact": "Выставка открывается 13 декабря. Возраст прогноза подсказывает само здание музея. Его открыли в 1987 году.",
     "refs": [
      [
-      "Правительство Подмосковья",
+      "Подмосковье",
       "https://mosreg.ru/sobytiya/novosti/myn-obrazovaniya/leninskii-gorodskoi-okrug/snimki-dalnego-kosmosa-i-starye-televizory-v-gorkakh-leninskikh-otkroyut-vystavku-mechta/amp"
      ],
      [
-      "Москвичка · афиша",
+      "Афиша",
       "https://moskvichka.ru/article/events/antichnye-bogi-sovetskie-utopii-i-tihaya-zhizn-kulturnye-plany-na-dekabr"
      ]
     ]
@@ -604,7 +636,7 @@ const catalog={
       "https://bil.serpuhov-museum.ru/"
      ],
      [
-      "Москвичка · афиша",
+      "Афиша",
       "https://moskvichka.ru/article/events/antichnye-bogi-sovetskie-utopii-i-tihaya-zhizn-kulturnye-plany-na-dekabr"
      ]
     ]
@@ -632,7 +664,7 @@ const catalog={
       "https://www.kommersant.ru/doc/9165097"
      ],
      [
-      "Москвичка · афиша",
+      "Афиша",
       "https://moskvichka.ru/article/events/antichnye-bogi-sovetskie-utopii-i-tihaya-zhizn-kulturnye-plany-na-dekabr"
      ]
     ]
@@ -656,11 +688,11 @@ const catalog={
     "fact": "На сцене Кремлёвского дворца встретятся две школы танца. В программе заявлены Артём Овчаренко, Анна Тихомирова и Ильдар Гайнутдинов.",
     "refs": [
      [
-      "Кремлёвский дворец",
+      "Кремль",
       "https://kremlinpalace.org/events/rozhdestvenskiy-gala-koncert-zvezd-baleta-christmas-balet-gala-3"
      ],
      [
-      "Москвичка · афиша",
+      "Афиша",
       "https://moskvichka.ru/article/events/antichnye-bogi-sovetskie-utopii-i-tihaya-zhizn-kulturnye-plany-na-dekabr"
      ]
     ]
@@ -717,11 +749,11 @@ const catalog={
     "fact": "У каждого номера своя книжная полка. По подборке можно узнать, что интересовало одного из писателей Переделкина.",
     "refs": [
      [
-      "Гостиница «Переделкино»",
+      "Переделкино",
       "https://peredelkinohotel.ru/"
      ],
      [
-      "Москвичка · интерьеры",
+      "Москвичка",
       "https://moskvichka.ru/article/trends/vot-tebe-babushka-pochemu-sovetskij-dizajn-snova-vdohnovlyaet"
      ]
     ]
@@ -745,7 +777,7 @@ const catalog={
     "fact": "На улице Стандартной в Алтуфьеве советскую эстетику воссоздали с помощью смальты, стеклоблоков и плакатных шрифтов.",
     "refs": [
      [
-      "Москвичка · интерьеры",
+      "Москвичка",
       "https://moskvichka.ru/article/trends/vot-tebe-babushka-pochemu-sovetskij-dizajn-snova-vdohnovlyaet"
      ],
      [
@@ -773,7 +805,7 @@ const catalog={
     "fact": "Художники в этом квартале и жили, и работали. За детьми поднимались на третий этаж, где теперь можно увидеть музейную экспозицию.",
     "refs": [
      [
-      "Москвичка · интерьеры",
+      "Москвичка",
       "https://moskvichka.ru/article/trends/vot-tebe-babushka-pochemu-sovetskij-dizajn-snova-vdohnovlyaet"
      ],
      [
@@ -813,8 +845,8 @@ const catalog={
   "title": "Кино под ёлкой",
   "mode": "blitz",
   "checked": "2026-12-13",
-  "teaser": "Блиц по пяти зимним фильмам. Ответы в финале.",
-  "rule": "Выберите один из двух вариантов, и сразу появится следующий вопрос. После пятого откроются ваш счёт и голоса читателей.",
+  "teaser": "Пять зимних фильмов. Блиц без пауз.",
+  "rule": "Выбирайте один из двух вариантов. Результат предыдущего раунда появится над следующим вопросом.",
   "rounds": [
    {
     "id": "nye",
@@ -856,7 +888,7 @@ const catalog={
      ]
     ],
     "correct": 0,
-    "fact": "Фотограф Володя Орешников потратил на облигацию 20 рублей из общей кассы. Отсюда главный спор фильма — кому теперь достанется выигрыш?",
+    "fact": "Фотограф Володя Орешников потратил на облигацию 20 рублей из общей кассы. Кому теперь достанется выигрыш?",
     "refs": [
      [
       "Мосфильм · Зигзаг удачи",
@@ -1807,22 +1839,50 @@ function controls(){
     <button id="rules" aria-expanded="false" aria-controls="explain">${icon('help',19)} Правила</button>
   </div>
   <div id="explain" hidden>
-    <p>${esc(issue.rule)} За верный ответ — один балл. ${simulated?'Для макета доли сгенерированы случайно. Результат игры зависит от ваших ответов.':'В общих долях учитываем только первый выбор с этого браузера по каждому вопросу.'} При повторе можно улучшить личный результат.</p>
-    <p>Выпуск от ${date(issue.checked)}. ${simulated?'Ответы остаются в этом браузере.':'Используется случайный код браузера. Если удалить данные сайта или открыть его в другом профиле, игра может принять вас за нового участника.'}</p>
+    <p>${esc(issue.rule)} За верный ответ вы получаете один балл. ${simulated?'В демоверсии проценты выбираются случайно. Результат игры зависит от ваших ответов.':'В общих долях учитываем только первый выбор с этого браузера по каждому вопросу.'} При повторе можно улучшить личный результат.</p>
+    <p>${simulated?'Ответы остаются в этом браузере.':'Используется случайный код браузера. Если удалить данные сайта или открыть его в другом профиле, игра может принять вас за нового участника.'}</p>
   </div>`
 }
+function links(refs){
+  return `<div class="refs">${refs.map(([label,href])=>
+    `<a href="${esc(href)}" target="_blank" rel="noopener noreferrer"><span>${esc(label)}</span>${icon('arrow',18)}</a>`
+  ).join('')}</div>`
+}
+const displayName=([title,,id])=>id==='goat'?'Игрушка TSAR':esc(title)
 function option(opt,k,result,picked){
-  const [title,note,id]=opt
-  const label=`<span class="label"><strong>${id==='goat'?'Ёлочная игрушка':esc(title)}</strong><small>${id==='goat'?'Goat от TSAR в ЦУМе':esc(note)}</small></span>`
-  if(!result)return `<button class="choice" style="--tone:${colors[id]}" data-choice="${k}">${art(id)}
-      <span class="caption">${label}<span class="circle">${icon('arrow',24)}</span></span></button>`
+  const [,note,id]=opt
+  const title=displayName(opt)
+  if(!result){
+    const detail=id==='goat'?'Позолота, 14 см · ЦУМ':esc(note.replace(/(\d+(?:,\d+)?)\u2013(?=\d)/g,'от $1 до '))
+    return `<button class="choice" style="--tone:${colors[id]}" data-choice="${k}">${art(id)}
+      <span class="caption"><span class="label"><strong>${title}</strong><small>${detail}</small></span>
+      <span class="circle">${icon('arrow',24)}</span></span></button>`
+  }
   const good=result.correct===k, mine=picked===k
-  return `<div class="choice revealed ${good?'good':''}">
-    <div class="mini">${art(id)}<div><strong>${esc(title)}</strong>
-    ${result.prices?`<b>${result.from===k?'от ':''}${cash(result.prices[k])}</b>`:''}</div></div>
-    <div class="flag">${good?icon('check',19):mine?icon('close',16):''}${good?(mine?'Ваш ответ верный':'Верный ответ'):(mine?'Ваш ответ':'Другой вариант')}</div>
-    <div class="sum"><strong>${pct(result.shares[k])}</strong><span>${voices(result.counts[k])}</span></div>
-    <div class="line"><i style="width:${result.shares[k]}%"></i></div></div>`
+  const status=good?(mine?'Ваш правильный ответ':'Правильный ответ'):'Ваш ответ, неверно'
+  return `<div class="choice revealed${good?' good':''}${mine?' mine':''}" style="--tone:${colors[id]}">
+    ${art(id)}
+    ${good||mine?`<span class="badge" role="img" aria-label="${status}">${icon(good?'check':'close',19)}</span>`:''}
+    <div class="result-caption">
+      <strong>${title}</strong>
+      ${result.prices?`<b class="price">${result.from===k?'от ':''}${cash(result.prices[k])}</b>`:''}
+      <div class="sum"><div class="line"><i style="width:${result.shares[k]}%"></i></div><strong>${pct(result.shares[k])}</strong></div>
+    </div></div>`
+}
+const verdict=win=>win?'Верно!':'Неверно'
+function previous(){
+  if(issue.mode!=='blitz'||!history.length)return ''
+  const n=history.length,{win,result,picked}=history[n-1]
+  const item=issue.rounds[n-1]
+  return `<aside class="previous" aria-label="Ответ на вопрос ${n}" id="previous">
+    <div class="last-head"><strong class="${win?'right':'wrong'}">${icon(win?'check':'close',17)}${verdict(win)}</strong>
+      <span>Вопрос ${n}${simulated?' · Доли смоделированы':''}</span></div>
+    <div class="last-pair">${item.options.map((o,k)=>{
+      const good=k===result.correct
+      return `<div class="${good?'right':picked===k?'wrong':''}"><span>${good?icon('check',16):k===picked?icon('close',15):''}${esc(o[0])}</span><b>${pct(result.shares[k])}</b>
+        <i style="width:${result.shares[k]}%"></i></div>`
+    }).join('')}</div>
+  </aside>`
 }
 function banner(ad){
   return `<aside class="ad" aria-label="Демонстрационный рекламный вопрос">
@@ -1841,11 +1901,13 @@ let lastTap=null
 function ask(reset=false){
   busy=false
   const item=q()
-  root.innerHTML=`<section class="round">
-    ${heading()}
+  const last=previous()
+  root.innerHTML=`<section class="round${last?' fast':''}">
+    ${heading(!!last)}
+    ${last}
     <div class="question">
       ${controls()}
-      <h2 id="prompt" class="${item.ask.length>30?'long':''}" tabindex="-1">${esc(item.ask)}</h2>
+      <h2 id="prompt" ${last?'aria-describedby="previous"':''} class="${item.ask.length>30?'long':''}" tabindex="-1">${esc(item.ask)}</h2>
     </div>
     ${!reader||practice?`<p class="practice">${!reader?'Хранилище недоступно. Играем без записи голосов.':'Повторная игра. Меняется только личный счёт.'}</p>`:''}
     ${item.ad?banner(item.ad):''}
@@ -1854,7 +1916,6 @@ function ask(reset=false){
       <span class="or" aria-hidden="true">или</span>
     </div>
     <p role="alert" id="error"></p>
-    <div class="under">${issue.mode==='blitz'?'Ответы и доли голосов — после пятого вопроса':index===0&&!practice?`${icon('calendar',17)}Проверено ${date(issue.checked)}`:`Верных ответов — ${history.filter(h=>h.win).length} из ${index}`}</div>
   </section>${more()}`
   root.querySelector('#rules').onclick=e=>{
     const box=root.querySelector('#explain')
@@ -1900,61 +1961,93 @@ async function vote(picked,source){
   }
   reveal(result,picked,source)
 }
+// A horizontal gesture can advance only a completed round. Native vertical scrolling
+// and pinch zoom remain available, including inside the publisher's frame.
+function swipeNext(panel,advance){
+  let start=null
+  function cancel(){start=null}
+  panel.addEventListener('touchstart',e=>{
+    const t=e.touches[0]
+    if(e.touches.length!==1||!t||e.target.closest('a,button,summary'))return cancel()
+    start={x:t.clientX,y:t.clientY,id:t.identifier}
+  },{passive:true})
+  panel.addEventListener('touchmove',e=>{
+    if(!start)return
+    const t=e.touches[0]
+    if(e.touches.length!==1||t.identifier!==start.id)return cancel()
+    const dx=start.x-t.clientX,dy=Math.abs(t.clientY-start.y)
+    if(dx< -15||dy>12&&dy>Math.abs(dx))cancel()
+  },{passive:true})
+  panel.addEventListener('touchcancel',cancel,{passive:true})
+  panel.addEventListener('touchend',e=>{
+    const origin=start,t=e.changedTouches[0]
+    cancel()
+    if(!origin||!t||t.identifier!==origin.id||e.touches.length)return
+    const dx=origin.x-t.clientX,dy=Math.abs(t.clientY-origin.y)
+    if(dx<Math.max(48,Math.min(95,panel.clientWidth*.16))||dx<dy*1.8)return
+    if(e.cancelable)e.preventDefault()
+    lastTap={x:t.clientX,y:t.clientY,ts:performance.now()}
+    advance(true)
+  },{passive:false})
+}
 function reveal(result,picked,source){
-  const item=q(), win=result.correct===picked
-  const price=result.prices?' Разница — '+cash(Math.abs(result.prices[0]-result.prices[1]))+'.':''
-  const note=simulated?'Демо · голоса смоделированы.':!reader||practice?'Тренировка. Голос не добавлен.':result.saved?'':'В итогах остался ваш первый голос за вариант «'+esc(item.options[result.first][0])+'».'
+  const item=q(),win=result.correct===picked
+  const price=result.prices?'Разница '+cash(Math.abs(result.prices[0]-result.prices[1])):''
+  const note=simulated?'Доли смоделированы':!reader||practice?'Тренировка':result.saved?'':'Учтён первый голос'
   const final=index===issue.rounds.length-1
+  const adExample=item.id==='goat'||item.ad
   root.innerHTML=`<section class="round outcome">
     ${heading(true)}
-    <h2 tabindex="-1" id="verdict">${win?'Верно!':'Не угадали.'}<span>${price}</span></h2>
-    <div class="readers"><span>${simulated?'Пример распределения':'Как ответили читатели'}</span><span>${voices(result.total)}</span></div>
+    <h2 tabindex="-1" id="verdict" class="${win?'right':'wrong'}">${verdict(win)}${price?`<span>${price}</span>`:''}</h2>
     <div class="pair">${item.options.map((o,i)=>option(o,i,result,picked)).join('')}</div>
-    ${note?`<p class="repeat-note">${note}</p>`:''}
-    <div class="explanation">
-      <p>${factText(result.fact)}</p>
-      ${item.id==='goat'?`<div class="product"><span>TSAR · Goat, 14 см<small>Демо рекламы</small></span><a href="${esc(result.refs[0][1])}" rel="noopener noreferrer" target="_blank">Смотреть в ЦУМе ${icon('arrow',18)}</a></div>`:''}
-      <div class="refs"><span>Проверено ${date(issue.checked)}</span>
-        ${result.refs.filter((_,i)=>item.id!=='goat'||i!==0).map(([label,href])=>`<a href="${esc(href)}" rel="noopener noreferrer" target="_blank">${esc(label)}${icon('arrow',16)}</a>`).join('')}
-      </div>
-    </div>
+    ${links(result.refs)}
+    ${note||adExample?`<p class="repeat-note">${[adExample?'Демо рекламы':'',note].filter(Boolean).join(' · ')}</p>`:''}
     <div class="next">${progress()}<button class="action" id="next">${final?'Узнать результат':'Следующий вопрос'}${icon('arrow')}</button></div>
-    ${item.ad?`<p class="repeat-note">Демонстрационный рекламный вопрос · ${esc(item.ad.name)}</p>`:''}
   </section>${more()}`
   paint()
-  // Prevent an accidental second click in the same screen position advancing the game.
   const next=root.querySelector('#next'),then=performance.now()
-  next.onclick=e=>{
-    if(e.detail>1||(e.detail&&performance.now()-then<260&&Math.hypot(e.clientX-source.clientX,e.clientY-source.clientY)<15))return
+  function advance(swiped=false){
+    if(!next.isConnected||next.disabled)return
     next.disabled=true
     if(final)finish()
     else {index++;ask(true)}
+    if(swiped&&!reduced.matches)root.querySelector('.pair,.medal')?.animate(
+      [{transform:'translateX(24px)',opacity:.65},{transform:'translateX(0)',opacity:1}],
+      {duration:195,easing:'ease-out'})
   }
+  next.onclick=e=>{
+    if(e.detail>1||(e.detail&&performance.now()-then<260&&Math.hypot(e.clientX-source.clientX,e.clientY-source.clientY)<15))return
+    advance()
+  }
+  swipeNext(root.querySelector('.outcome'),advance)
   focusStep(root.querySelector('#verdict'),true)
 }
 function finish(){
   const score=history.filter(v=>v.win).length, n=history.length
-  const text=`«${issue.title}» — у меня ${score} из ${n}. А сколько угадаете вы?`
+  const text=`«${issue.title}». У меня ${score} из ${n}. А сколько угадаете вы?`
   const url=urlFor(issue.slug)
   const wins=history.map(h=>`<span class="dot ${h.win?'won':''}">${icon(h.win?'check':'close')}</span>`).join('')
   root.innerHTML=`<section class="round final">
     ${heading(true)}
-    <div class="medal" tabindex="-1">${art(qAt(0))}<h2>${score} <i>из</i> ${n}</h2>${art(qAt(n-1))}</div>
+    ${previous()}
+    <div class="medal" ${issue.mode==='blitz'?'aria-describedby="previous"':''} tabindex="-1">${art(qAt(0))}<h2>${score} <i>из</i> ${n}</h2>${art(qAt(n-1))}</div>
     <div class="summary" aria-hidden="true">${wins}</div>
     <p>${score===n?'Ни одной ошибки. Кому бросим вызов?':score>n/2?'Большинство ответов верны. Кто угадает больше?':'Попробуем ещё раз? Теперь вы знаете все секреты.'}</p>
     <div class="group">
       <button class="action" id="share">${icon('share')}Поделиться</button>
       <button class="outline" id="again">${icon('refresh')}Сыграть ещё раз</button>
     </div>
-    <p class="hint">${simulated?'Демо · голоса смоделированы. ':''}При повторе меняется только личный счёт.</p>
-    <details ${issue.mode==='blitz'?'open':''}><summary>Ответы и голоса</summary>
+    <p class="hint">${simulated&&issue.mode!=='blitz'?'Доли смоделированы. ':''}При повторе меняется только личный счёт.</p>
+    <details ${issue.mode==='blitz'?'open':''}><summary>Разбор ответов</summary>
       ${history.map(({result,win,picked},i)=>{
         const item=issue.rounds[i]
         return `<div class="look"><strong>${i+1}. ${esc(item.ask)}</strong>
-          <p>Ваш ответ — ${esc(item.options[picked][0])}. ${win?'Верно.':'Верный ответ — '+esc(item.options[result.correct][0])+'.'}</p>
-          <div class="tally">${item.options.map(([name],k)=>`<div class="${result.correct===k?'right':''}"><span>${esc(name)}</span><b>${pct(result.shares[k])} · ${voices(result.counts[k])}</b><i style="width:${result.shares[k]}%"></i></div>`).join('')}</div>
-          <p>${result.prices?result.prices.map((n,id)=>esc(item.options[id][0])+' — '+(result.from===id?'от ':'')+cash(n)).join(', ')+'. ':''}${factText(result.fact)}</p>
-          <div class="refs"><span>Проверено ${date(issue.checked)}</span>${result.refs.map(([label,href])=>`<a href="${esc(href)}" target="_blank" rel="noopener noreferrer">${esc(label)} ${icon('arrow',15)}</a>`).join('')}</div></div>`
+          <p class="${win?'right':'wrong'}">${verdict(win)} Вы выбрали «${displayName(item.options[picked])}».</p>
+          <div class="tally">${item.options.map((o,k)=>`<div class="${result.correct===k?'right':''}">
+            <span>${result.correct===k?icon('check',16):''}${displayName(o)}${result.prices?' · '+(result.from===k?'от ':'')+cash(result.prices[k]):''}</span>
+            <b>${pct(result.shares[k])}</b><i style="width:${result.shares[k]}%"></i></div>`).join('')}</div>
+          <p>${factText(result.fact)}</p>
+          ${links(result.refs)}</div>`
       }).join('')}
     </details>
   </section>${more()}`

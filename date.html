@@ -98,6 +98,18 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#312d32;color:white;m
 @media(max-width:345px){.brand{font-size:14px}#contacts span{padding:0 10px}}
 
 
+.refs{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);align-items:stretch;gap:12px;margin-top:13px}
+.refs a{font:500 16px/1.17 Golos,Arial,sans-serif;letter-spacing:-.015em;display:flex;justify-content:center;align-items:center;gap:7px;text-align:center;text-wrap:balance;min-height:46px;border-radius:9px;background:var(--fg);color:#fff;padding:9px 13px;transition:background .23s}
+.refs a:hover,.refs a:focus-visible{background:#494046;color:#fff}
+.refs a::selection,.refs a *::selection{color:#ffe187}
+.refs span{min-width:0;overflow-wrap:anywhere}
+@media(max-width:680px){
+ .refs{margin-top:10px;gap:10px}
+ .refs a{padding:9px 6px;min-height:45px;gap:3px}
+ .refs .icon{width:16px}
+ .look .refs{display:flex;align-items:stretch;flex-direction:column}
+}
+
 </style>
   <style>
 .story{width:min(94%,970px);margin:0 auto}
@@ -112,9 +124,9 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#312d32;color:white;m
 .story article>p:not(.hint){font:500 23px/1.45 Georgia,"Times New Roman",serif;margin:18px auto}
 .slot{border-block:1px solid var(--border);margin:38px auto;padding:16px 0;scroll-margin-top:var(--bar)}
 .story nav{margin:24px 0}
-.story nav a{display:flex;justify-content:space-between;transition:color .2s,padding .3s}
-.story nav a:after{content:'';width:22px;height:22px;background:currentColor;clip-path:polygon(13% 81%,74% 20%,24% 20%,24% 12%,88% 12%,88% 76%,80% 76%,80% 26%,19% 87%);margin-right:8px;transition:transform .25s}
-.story nav a:is(:hover,:focus-visible):after{transform:rotate(45deg)}
+.story nav:not(.refs) a{display:flex;justify-content:space-between;transition:color .2s,padding .3s}
+.story nav:not(.refs) a:after{content:'';width:22px;height:22px;background:currentColor;clip-path:polygon(13% 81%,74% 20%,24% 20%,24% 12%,88% 12%,88% 76%,80% 76%,80% 26%,19% 87%);margin-right:8px;transition:transform .25s}
+.story nav:not(.refs) a:is(:hover,:focus-visible):after{transform:rotate(45deg)}
 .story h2{margin-top:32px}
 .plates{display:flex;justify-content:center;margin:40px 0}
 .plates canvas{width:40%;border-radius:16px;rotate:-6deg;transition:transform .3s;transform:translate(var(--x,0),var(--y,0)) rotate(var(--turn,0deg))}
@@ -242,8 +254,8 @@ html:has(.magazine){--paper:white;--fg:#0d0c0c;--bar:52px;--journal:Prata,Georgi
     <h2 class="display">Затем за эклером</h2>
     <p>Продолжите вечер на Тверском бульваре. В меню кондитерской «Кафе Пушкинъ» ванильный эклер стоит 750 ₽.</p>
     <p>На двоих получается 3 100 ₽ за прокат и десерты. Вход на каток и дорога оплачиваются отдельно.</p>
-    <p class="hint">Цены проверены 13 декабря 2026 года. Сверьте расписание и наличие перед поездкой. Бронирования в демоверсии нет.</p>
-    <nav class="links" aria-label="Источники"><a href="https://vdnh.ru/katok/" rel="noreferrer">Каток ВДНХ</a><a href="https://sweetpushkin.ru/shop/" rel="noreferrer">Меню кондитерской</a></nav>
+    <p class="hint">Сверьте расписание и наличие перед поездкой. Бронирования в демоверсии нет.</p>
+    <nav class="refs" aria-label="Источники"><a href="https://vdnh.ru/katok/" rel="noreferrer">Каток ВДНХ</a><a href="https://sweetpushkin.ru/shop/" rel="noreferrer">Кафе Пушкинъ</a></nav>
     <a class="action" href="./play.html?slug=cena-prazdnika">Открыть выпуск</a>
   </article>
 </main>
@@ -258,7 +270,7 @@ const catalog={
   "title": "Цена праздника",
   "checked": "2026-12-13",
   "teaser": "Угадайте, что дороже в предновогодней Москве.",
-  "rule": "В каждой паре выберите то, что стоит дороже. Сравниваем цены конкретных предложений без доставки на дату проверки.",
+  "rule": "В каждой паре выберите то, что стоит дороже. Цены указаны без доставки.",
   "rounds": [
    {
     "id": "goat",
@@ -282,11 +294,11 @@ const catalog={
     "fact": "Подвеска с позолотой стоит 34 800 ₽. Восемь елей по 4 300 ₽ обойдутся в 34 400 ₽.",
     "refs": [
      [
-      "ЦУМ · Goat",
+      "ЦУМ",
       "https://www.tsum.ru/product/7139590-elochnaya-igrushka-goat-tsar-rozovyi/"
      ],
      [
-      "Ёлки Едут · ель",
+      "Ёлки Едут",
       "https://elkiedut.ru/russkaya-elka-175-200-sm/"
      ]
     ],
@@ -386,11 +398,11 @@ const catalog={
     "fact": "Пихта дороже самого доступного билета. Но за место в VIP-зале просят 85 000 ₽, и тогда дерево уступает ровно сотню.",
     "refs": [
      [
-      "Ёлки Едут · Premium",
+      "Ёлки Едут",
       "https://elkiedut.ru/"
      ],
      [
-      "Флотилия «Рэдиссон Ройал»",
+      "Флотилия",
       "https://www.radisson-cruise.ru/news/492/"
      ]
     ],
@@ -422,7 +434,7 @@ const catalog={
       "https://caviar.ru/"
      ],
      [
-      "ЦУМ · Goat Tales",
+      "ЦУМ",
       "https://www.tsum.ru/product/7143280-nabor-iz-6-ti-elochnykh-igrushek-goat-tales-tsar-raznotcvetnyi/"
      ]
     ],
@@ -460,7 +472,7 @@ const catalog={
       "https://msk.kassir.ru/teatr/uslyishat-onegina"
      ],
      [
-      "Москвичка · афиша",
+      "Афиша",
       "https://moskvichka.ru/article/events/antichnye-bogi-sovetskie-utopii-i-tihaya-zhizn-kulturnye-plany-na-dekabr"
      ]
     ]
@@ -484,11 +496,11 @@ const catalog={
     "fact": "Выставка открывается 13 декабря. Возраст прогноза подсказывает само здание музея. Его открыли в 1987 году.",
     "refs": [
      [
-      "Правительство Подмосковья",
+      "Подмосковье",
       "https://mosreg.ru/sobytiya/novosti/myn-obrazovaniya/leninskii-gorodskoi-okrug/snimki-dalnego-kosmosa-i-starye-televizory-v-gorkakh-leninskikh-otkroyut-vystavku-mechta/amp"
      ],
      [
-      "Москвичка · афиша",
+      "Афиша",
       "https://moskvichka.ru/article/events/antichnye-bogi-sovetskie-utopii-i-tihaya-zhizn-kulturnye-plany-na-dekabr"
      ]
     ]
@@ -516,7 +528,7 @@ const catalog={
       "https://bil.serpuhov-museum.ru/"
      ],
      [
-      "Москвичка · афиша",
+      "Афиша",
       "https://moskvichka.ru/article/events/antichnye-bogi-sovetskie-utopii-i-tihaya-zhizn-kulturnye-plany-na-dekabr"
      ]
     ]
@@ -544,7 +556,7 @@ const catalog={
       "https://www.kommersant.ru/doc/9165097"
      ],
      [
-      "Москвичка · афиша",
+      "Афиша",
       "https://moskvichka.ru/article/events/antichnye-bogi-sovetskie-utopii-i-tihaya-zhizn-kulturnye-plany-na-dekabr"
      ]
     ]
@@ -568,11 +580,11 @@ const catalog={
     "fact": "На сцене Кремлёвского дворца встретятся две школы танца. В программе заявлены Артём Овчаренко, Анна Тихомирова и Ильдар Гайнутдинов.",
     "refs": [
      [
-      "Кремлёвский дворец",
+      "Кремль",
       "https://kremlinpalace.org/events/rozhdestvenskiy-gala-koncert-zvezd-baleta-christmas-balet-gala-3"
      ],
      [
-      "Москвичка · афиша",
+      "Афиша",
       "https://moskvichka.ru/article/events/antichnye-bogi-sovetskie-utopii-i-tihaya-zhizn-kulturnye-plany-na-dekabr"
      ]
     ]
@@ -629,11 +641,11 @@ const catalog={
     "fact": "У каждого номера своя книжная полка. По подборке можно узнать, что интересовало одного из писателей Переделкина.",
     "refs": [
      [
-      "Гостиница «Переделкино»",
+      "Переделкино",
       "https://peredelkinohotel.ru/"
      ],
      [
-      "Москвичка · интерьеры",
+      "Москвичка",
       "https://moskvichka.ru/article/trends/vot-tebe-babushka-pochemu-sovetskij-dizajn-snova-vdohnovlyaet"
      ]
     ]
@@ -657,7 +669,7 @@ const catalog={
     "fact": "На улице Стандартной в Алтуфьеве советскую эстетику воссоздали с помощью смальты, стеклоблоков и плакатных шрифтов.",
     "refs": [
      [
-      "Москвичка · интерьеры",
+      "Москвичка",
       "https://moskvichka.ru/article/trends/vot-tebe-babushka-pochemu-sovetskij-dizajn-snova-vdohnovlyaet"
      ],
      [
@@ -685,7 +697,7 @@ const catalog={
     "fact": "Художники в этом квартале и жили, и работали. За детьми поднимались на третий этаж, где теперь можно увидеть музейную экспозицию.",
     "refs": [
      [
-      "Москвичка · интерьеры",
+      "Москвичка",
       "https://moskvichka.ru/article/trends/vot-tebe-babushka-pochemu-sovetskij-dizajn-snova-vdohnovlyaet"
      ],
      [
@@ -725,8 +737,8 @@ const catalog={
   "title": "Кино под ёлкой",
   "mode": "blitz",
   "checked": "2026-12-13",
-  "teaser": "Блиц по пяти зимним фильмам. Ответы в финале.",
-  "rule": "Выберите один из двух вариантов, и сразу появится следующий вопрос. После пятого откроются ваш счёт и голоса читателей.",
+  "teaser": "Пять зимних фильмов. Блиц без пауз.",
+  "rule": "Выбирайте один из двух вариантов. Результат предыдущего раунда появится над следующим вопросом.",
   "rounds": [
    {
     "id": "nye",
@@ -768,7 +780,7 @@ const catalog={
      ]
     ],
     "correct": 0,
-    "fact": "Фотограф Володя Орешников потратил на облигацию 20 рублей из общей кассы. Отсюда главный спор фильма — кому теперь достанется выигрыш?",
+    "fact": "Фотограф Володя Орешников потратил на облигацию 20 рублей из общей кассы. Кому теперь достанется выигрыш?",
     "refs": [
      [
       "Мосфильм · Зигзаг удачи",
@@ -1752,6 +1764,7 @@ document.querySelectorAll('[data-name]').forEach(canvas=>{
   draw(canvas,id)
 })
 tilt(document.querySelector('.plates'))
+document.querySelectorAll('.refs a').forEach(a=>a.insertAdjacentHTML('beforeend',icon('arrow',18)))
 
 }
 

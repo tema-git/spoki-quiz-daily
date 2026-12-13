@@ -5,7 +5,7 @@ export const catalog={
   "title": "Цена праздника",
   "checked": "2026-12-13",
   "teaser": "Угадайте, что дороже в предновогодней Москве.",
-  "rule": "В каждой паре выберите то, что стоит дороже. Сравниваем цены конкретных предложений без доставки на дату проверки.",
+  "rule": "В каждой паре выберите то, что стоит дороже. Цены указаны без доставки.",
   "rounds": [
    {
     "id": "goat",
@@ -29,11 +29,11 @@ export const catalog={
     "fact": "Подвеска с позолотой стоит 34 800 ₽. Восемь елей по 4 300 ₽ обойдутся в 34 400 ₽.",
     "refs": [
      [
-      "ЦУМ · Goat",
+      "ЦУМ",
       "https://www.tsum.ru/product/7139590-elochnaya-igrushka-goat-tsar-rozovyi/"
      ],
      [
-      "Ёлки Едут · ель",
+      "Ёлки Едут",
       "https://elkiedut.ru/russkaya-elka-175-200-sm/"
      ]
     ],
@@ -133,11 +133,11 @@ export const catalog={
     "fact": "Пихта дороже самого доступного билета. Но за место в VIP-зале просят 85 000 ₽, и тогда дерево уступает ровно сотню.",
     "refs": [
      [
-      "Ёлки Едут · Premium",
+      "Ёлки Едут",
       "https://elkiedut.ru/"
      ],
      [
-      "Флотилия «Рэдиссон Ройал»",
+      "Флотилия",
       "https://www.radisson-cruise.ru/news/492/"
      ]
     ],
@@ -169,7 +169,7 @@ export const catalog={
       "https://caviar.ru/"
      ],
      [
-      "ЦУМ · Goat Tales",
+      "ЦУМ",
       "https://www.tsum.ru/product/7143280-nabor-iz-6-ti-elochnykh-igrushek-goat-tales-tsar-raznotcvetnyi/"
      ]
     ],
@@ -207,7 +207,7 @@ export const catalog={
       "https://msk.kassir.ru/teatr/uslyishat-onegina"
      ],
      [
-      "Москвичка · афиша",
+      "Афиша",
       "https://moskvichka.ru/article/events/antichnye-bogi-sovetskie-utopii-i-tihaya-zhizn-kulturnye-plany-na-dekabr"
      ]
     ]
@@ -231,11 +231,11 @@ export const catalog={
     "fact": "Выставка открывается 13 декабря. Возраст прогноза подсказывает само здание музея. Его открыли в 1987 году.",
     "refs": [
      [
-      "Правительство Подмосковья",
+      "Подмосковье",
       "https://mosreg.ru/sobytiya/novosti/myn-obrazovaniya/leninskii-gorodskoi-okrug/snimki-dalnego-kosmosa-i-starye-televizory-v-gorkakh-leninskikh-otkroyut-vystavku-mechta/amp"
      ],
      [
-      "Москвичка · афиша",
+      "Афиша",
       "https://moskvichka.ru/article/events/antichnye-bogi-sovetskie-utopii-i-tihaya-zhizn-kulturnye-plany-na-dekabr"
      ]
     ]
@@ -263,7 +263,7 @@ export const catalog={
       "https://bil.serpuhov-museum.ru/"
      ],
      [
-      "Москвичка · афиша",
+      "Афиша",
       "https://moskvichka.ru/article/events/antichnye-bogi-sovetskie-utopii-i-tihaya-zhizn-kulturnye-plany-na-dekabr"
      ]
     ]
@@ -291,7 +291,7 @@ export const catalog={
       "https://www.kommersant.ru/doc/9165097"
      ],
      [
-      "Москвичка · афиша",
+      "Афиша",
       "https://moskvichka.ru/article/events/antichnye-bogi-sovetskie-utopii-i-tihaya-zhizn-kulturnye-plany-na-dekabr"
      ]
     ]
@@ -315,11 +315,11 @@ export const catalog={
     "fact": "На сцене Кремлёвского дворца встретятся две школы танца. В программе заявлены Артём Овчаренко, Анна Тихомирова и Ильдар Гайнутдинов.",
     "refs": [
      [
-      "Кремлёвский дворец",
+      "Кремль",
       "https://kremlinpalace.org/events/rozhdestvenskiy-gala-koncert-zvezd-baleta-christmas-balet-gala-3"
      ],
      [
-      "Москвичка · афиша",
+      "Афиша",
       "https://moskvichka.ru/article/events/antichnye-bogi-sovetskie-utopii-i-tihaya-zhizn-kulturnye-plany-na-dekabr"
      ]
     ]
@@ -376,11 +376,11 @@ export const catalog={
     "fact": "У каждого номера своя книжная полка. По подборке можно узнать, что интересовало одного из писателей Переделкина.",
     "refs": [
      [
-      "Гостиница «Переделкино»",
+      "Переделкино",
       "https://peredelkinohotel.ru/"
      ],
      [
-      "Москвичка · интерьеры",
+      "Москвичка",
       "https://moskvichka.ru/article/trends/vot-tebe-babushka-pochemu-sovetskij-dizajn-snova-vdohnovlyaet"
      ]
     ]
@@ -404,7 +404,7 @@ export const catalog={
     "fact": "На улице Стандартной в Алтуфьеве советскую эстетику воссоздали с помощью смальты, стеклоблоков и плакатных шрифтов.",
     "refs": [
      [
-      "Москвичка · интерьеры",
+      "Москвичка",
       "https://moskvichka.ru/article/trends/vot-tebe-babushka-pochemu-sovetskij-dizajn-snova-vdohnovlyaet"
      ],
      [
@@ -432,7 +432,7 @@ export const catalog={
     "fact": "Художники в этом квартале и жили, и работали. За детьми поднимались на третий этаж, где теперь можно увидеть музейную экспозицию.",
     "refs": [
      [
-      "Москвичка · интерьеры",
+      "Москвичка",
       "https://moskvichka.ru/article/trends/vot-tebe-babushka-pochemu-sovetskij-dizajn-snova-vdohnovlyaet"
      ],
      [
@@ -472,8 +472,8 @@ export const catalog={
   "title": "Кино под ёлкой",
   "mode": "blitz",
   "checked": "2026-12-13",
-  "teaser": "Блиц по пяти зимним фильмам. Ответы в финале.",
-  "rule": "Выберите один из двух вариантов, и сразу появится следующий вопрос. После пятого откроются ваш счёт и голоса читателей.",
+  "teaser": "Пять зимних фильмов. Блиц без пауз.",
+  "rule": "Выбирайте один из двух вариантов. Результат предыдущего раунда появится над следующим вопросом.",
   "rounds": [
    {
     "id": "nye",
@@ -515,7 +515,7 @@ export const catalog={
      ]
     ],
     "correct": 0,
-    "fact": "Фотограф Володя Орешников потратил на облигацию 20 рублей из общей кассы. Отсюда главный спор фильма — кому теперь достанется выигрыш?",
+    "fact": "Фотограф Володя Орешников потратил на облигацию 20 рублей из общей кассы. Кому теперь достанется выигрыш?",
     "refs": [
      [
       "Мосфильм · Зигзаг удачи",

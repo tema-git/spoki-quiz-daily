@@ -1,5 +1,5 @@
 import {draw,colors} from './illustrations.js'
-import {icon,esc,copy,date,number,voices,tilt,reduced} from './ui.js'
+import {icon,esc,copy,number,tilt,reduced} from './ui.js'
 
 const root=document.querySelector('#game')
 const widget=document.body.classList.contains('embedded')
@@ -75,22 +75,50 @@ function controls(){
     <button id="rules" aria-expanded="false" aria-controls="explain">${icon('help',19)} Правила</button>
   </div>
   <div id="explain" hidden>
-    <p>${esc(issue.rule)} За верный ответ — один балл. ${simulated?'Для макета доли сгенерированы случайно. Результат игры зависит от ваших ответов.':'В общих долях учитываем только первый выбор с этого браузера по каждому вопросу.'} При повторе можно улучшить личный результат.</p>
-    <p>Выпуск от ${date(issue.checked)}. ${simulated?'Ответы остаются в этом браузере.':'Используется случайный код браузера. Если удалить данные сайта или открыть его в другом профиле, игра может принять вас за нового участника.'}</p>
+    <p>${esc(issue.rule)} За верный ответ вы получаете один балл. ${simulated?'В демоверсии проценты выбираются случайно. Результат игры зависит от ваших ответов.':'В общих долях учитываем только первый выбор с этого браузера по каждому вопросу.'} При повторе можно улучшить личный результат.</p>
+    <p>${simulated?'Ответы остаются в этом браузере.':'Используется случайный код браузера. Если удалить данные сайта или открыть его в другом профиле, игра может принять вас за нового участника.'}</p>
   </div>`
 }
+function links(refs){
+  return `<div class="refs">${refs.map(([label,href])=>
+    `<a href="${esc(href)}" target="_blank" rel="noopener noreferrer"><span>${esc(label)}</span>${icon('arrow',18)}</a>`
+  ).join('')}</div>`
+}
+const displayName=([title,,id])=>id==='goat'?'Игрушка TSAR':esc(title)
 function option(opt,k,result,picked){
-  const [title,note,id]=opt
-  const label=`<span class="label"><strong>${id==='goat'?'Ёлочная игрушка':esc(title)}</strong><small>${id==='goat'?'Goat от TSAR в ЦУМе':esc(note)}</small></span>`
-  if(!result)return `<button class="choice" style="--tone:${colors[id]}" data-choice="${k}">${art(id)}
-      <span class="caption">${label}<span class="circle">${icon('arrow',24)}</span></span></button>`
+  const [,note,id]=opt
+  const title=displayName(opt)
+  if(!result){
+    const detail=id==='goat'?'Позолота, 14 см · ЦУМ':esc(note.replace(/(\d+(?:,\d+)?)\u2013(?=\d)/g,'от $1 до '))
+    return `<button class="choice" style="--tone:${colors[id]}" data-choice="${k}">${art(id)}
+      <span class="caption"><span class="label"><strong>${title}</strong><small>${detail}</small></span>
+      <span class="circle">${icon('arrow',24)}</span></span></button>`
+  }
   const good=result.correct===k, mine=picked===k
-  return `<div class="choice revealed ${good?'good':''}">
-    <div class="mini">${art(id)}<div><strong>${esc(title)}</strong>
-    ${result.prices?`<b>${result.from===k?'от ':''}${cash(result.prices[k])}</b>`:''}</div></div>
-    <div class="flag">${good?icon('check',19):mine?icon('close',16):''}${good?(mine?'Ваш ответ верный':'Верный ответ'):(mine?'Ваш ответ':'Другой вариант')}</div>
-    <div class="sum"><strong>${pct(result.shares[k])}</strong><span>${voices(result.counts[k])}</span></div>
-    <div class="line"><i style="width:${result.shares[k]}%"></i></div></div>`
+  const status=good?(mine?'Ваш правильный ответ':'Правильный ответ'):'Ваш ответ, неверно'
+  return `<div class="choice revealed${good?' good':''}${mine?' mine':''}" style="--tone:${colors[id]}">
+    ${art(id)}
+    ${good||mine?`<span class="badge" role="img" aria-label="${status}">${icon(good?'check':'close',19)}</span>`:''}
+    <div class="result-caption">
+      <strong>${title}</strong>
+      ${result.prices?`<b class="price">${result.from===k?'от ':''}${cash(result.prices[k])}</b>`:''}
+      <div class="sum"><div class="line"><i style="width:${result.shares[k]}%"></i></div><strong>${pct(result.shares[k])}</strong></div>
+    </div></div>`
+}
+const verdict=win=>win?'Верно!':'Неверно'
+function previous(){
+  if(issue.mode!=='blitz'||!history.length)return ''
+  const n=history.length,{win,result,picked}=history[n-1]
+  const item=issue.rounds[n-1]
+  return `<aside class="previous" aria-label="Ответ на вопрос ${n}" id="previous">
+    <div class="last-head"><strong class="${win?'right':'wrong'}">${icon(win?'check':'close',17)}${verdict(win)}</strong>
+      <span>Вопрос ${n}${simulated?' · Доли смоделированы':''}</span></div>
+    <div class="last-pair">${item.options.map((o,k)=>{
+      const good=k===result.correct
+      return `<div class="${good?'right':picked===k?'wrong':''}"><span>${good?icon('check',16):k===picked?icon('close',15):''}${esc(o[0])}</span><b>${pct(result.shares[k])}</b>
+        <i style="width:${result.shares[k]}%"></i></div>`
+    }).join('')}</div>
+  </aside>`
 }
 function banner(ad){
   return `<aside class="ad" aria-label="Демонстрационный рекламный вопрос">
@@ -109,11 +137,13 @@ let lastTap=null
 function ask(reset=false){
   busy=false
   const item=q()
-  root.innerHTML=`<section class="round">
-    ${heading()}
+  const last=previous()
+  root.innerHTML=`<section class="round${last?' fast':''}">
+    ${heading(!!last)}
+    ${last}
     <div class="question">
       ${controls()}
-      <h2 id="prompt" class="${item.ask.length>30?'long':''}" tabindex="-1">${esc(item.ask)}</h2>
+      <h2 id="prompt" ${last?'aria-describedby="previous"':''} class="${item.ask.length>30?'long':''}" tabindex="-1">${esc(item.ask)}</h2>
     </div>
     ${!reader||practice?`<p class="practice">${!reader?'Хранилище недоступно. Играем без записи голосов.':'Повторная игра. Меняется только личный счёт.'}</p>`:''}
     ${item.ad?banner(item.ad):''}
@@ -122,7 +152,6 @@ function ask(reset=false){
       <span class="or" aria-hidden="true">или</span>
     </div>
     <p role="alert" id="error"></p>
-    <div class="under">${issue.mode==='blitz'?'Ответы и доли голосов — после пятого вопроса':index===0&&!practice?`${icon('calendar',17)}Проверено ${date(issue.checked)}`:`Верных ответов — ${history.filter(h=>h.win).length} из ${index}`}</div>
   </section>${more()}`
   root.querySelector('#rules').onclick=e=>{
     const box=root.querySelector('#explain')
@@ -168,61 +197,93 @@ async function vote(picked,source){
   }
   reveal(result,picked,source)
 }
+// A horizontal gesture can advance only a completed round. Native vertical scrolling
+// and pinch zoom remain available, including inside the publisher's frame.
+function swipeNext(panel,advance){
+  let start=null
+  function cancel(){start=null}
+  panel.addEventListener('touchstart',e=>{
+    const t=e.touches[0]
+    if(e.touches.length!==1||!t||e.target.closest('a,button,summary'))return cancel()
+    start={x:t.clientX,y:t.clientY,id:t.identifier}
+  },{passive:true})
+  panel.addEventListener('touchmove',e=>{
+    if(!start)return
+    const t=e.touches[0]
+    if(e.touches.length!==1||t.identifier!==start.id)return cancel()
+    const dx=start.x-t.clientX,dy=Math.abs(t.clientY-start.y)
+    if(dx< -15||dy>12&&dy>Math.abs(dx))cancel()
+  },{passive:true})
+  panel.addEventListener('touchcancel',cancel,{passive:true})
+  panel.addEventListener('touchend',e=>{
+    const origin=start,t=e.changedTouches[0]
+    cancel()
+    if(!origin||!t||t.identifier!==origin.id||e.touches.length)return
+    const dx=origin.x-t.clientX,dy=Math.abs(t.clientY-origin.y)
+    if(dx<Math.max(48,Math.min(95,panel.clientWidth*.16))||dx<dy*1.8)return
+    if(e.cancelable)e.preventDefault()
+    lastTap={x:t.clientX,y:t.clientY,ts:performance.now()}
+    advance(true)
+  },{passive:false})
+}
 function reveal(result,picked,source){
-  const item=q(), win=result.correct===picked
-  const price=result.prices?' Разница — '+cash(Math.abs(result.prices[0]-result.prices[1]))+'.':''
-  const note=simulated?'Демо · голоса смоделированы.':!reader||practice?'Тренировка. Голос не добавлен.':result.saved?'':'В итогах остался ваш первый голос за вариант «'+esc(item.options[result.first][0])+'».'
+  const item=q(),win=result.correct===picked
+  const price=result.prices?'Разница '+cash(Math.abs(result.prices[0]-result.prices[1])):''
+  const note=simulated?'Доли смоделированы':!reader||practice?'Тренировка':result.saved?'':'Учтён первый голос'
   const final=index===issue.rounds.length-1
+  const adExample=item.id==='goat'||item.ad
   root.innerHTML=`<section class="round outcome">
     ${heading(true)}
-    <h2 tabindex="-1" id="verdict">${win?'Верно!':'Не угадали.'}<span>${price}</span></h2>
-    <div class="readers"><span>${simulated?'Пример распределения':'Как ответили читатели'}</span><span>${voices(result.total)}</span></div>
+    <h2 tabindex="-1" id="verdict" class="${win?'right':'wrong'}">${verdict(win)}${price?`<span>${price}</span>`:''}</h2>
     <div class="pair">${item.options.map((o,i)=>option(o,i,result,picked)).join('')}</div>
-    ${note?`<p class="repeat-note">${note}</p>`:''}
-    <div class="explanation">
-      <p>${factText(result.fact)}</p>
-      ${item.id==='goat'?`<div class="product"><span>TSAR · Goat, 14 см<small>Демо рекламы</small></span><a href="${esc(result.refs[0][1])}" rel="noopener noreferrer" target="_blank">Смотреть в ЦУМе ${icon('arrow',18)}</a></div>`:''}
-      <div class="refs"><span>Проверено ${date(issue.checked)}</span>
-        ${result.refs.filter((_,i)=>item.id!=='goat'||i!==0).map(([label,href])=>`<a href="${esc(href)}" rel="noopener noreferrer" target="_blank">${esc(label)}${icon('arrow',16)}</a>`).join('')}
-      </div>
-    </div>
+    ${links(result.refs)}
+    ${note||adExample?`<p class="repeat-note">${[adExample?'Демо рекламы':'',note].filter(Boolean).join(' · ')}</p>`:''}
     <div class="next">${progress()}<button class="action" id="next">${final?'Узнать результат':'Следующий вопрос'}${icon('arrow')}</button></div>
-    ${item.ad?`<p class="repeat-note">Демонстрационный рекламный вопрос · ${esc(item.ad.name)}</p>`:''}
   </section>${more()}`
   paint()
-  // Prevent an accidental second click in the same screen position advancing the game.
   const next=root.querySelector('#next'),then=performance.now()
-  next.onclick=e=>{
-    if(e.detail>1||(e.detail&&performance.now()-then<260&&Math.hypot(e.clientX-source.clientX,e.clientY-source.clientY)<15))return
+  function advance(swiped=false){
+    if(!next.isConnected||next.disabled)return
     next.disabled=true
     if(final)finish()
     else {index++;ask(true)}
+    if(swiped&&!reduced.matches)root.querySelector('.pair,.medal')?.animate(
+      [{transform:'translateX(24px)',opacity:.65},{transform:'translateX(0)',opacity:1}],
+      {duration:195,easing:'ease-out'})
   }
+  next.onclick=e=>{
+    if(e.detail>1||(e.detail&&performance.now()-then<260&&Math.hypot(e.clientX-source.clientX,e.clientY-source.clientY)<15))return
+    advance()
+  }
+  swipeNext(root.querySelector('.outcome'),advance)
   focusStep(root.querySelector('#verdict'),true)
 }
 function finish(){
   const score=history.filter(v=>v.win).length, n=history.length
-  const text=`«${issue.title}» — у меня ${score} из ${n}. А сколько угадаете вы?`
+  const text=`«${issue.title}». У меня ${score} из ${n}. А сколько угадаете вы?`
   const url=urlFor(issue.slug)
   const wins=history.map(h=>`<span class="dot ${h.win?'won':''}">${icon(h.win?'check':'close')}</span>`).join('')
   root.innerHTML=`<section class="round final">
     ${heading(true)}
-    <div class="medal" tabindex="-1">${art(qAt(0))}<h2>${score} <i>из</i> ${n}</h2>${art(qAt(n-1))}</div>
+    ${previous()}
+    <div class="medal" ${issue.mode==='blitz'?'aria-describedby="previous"':''} tabindex="-1">${art(qAt(0))}<h2>${score} <i>из</i> ${n}</h2>${art(qAt(n-1))}</div>
     <div class="summary" aria-hidden="true">${wins}</div>
     <p>${score===n?'Ни одной ошибки. Кому бросим вызов?':score>n/2?'Большинство ответов верны. Кто угадает больше?':'Попробуем ещё раз? Теперь вы знаете все секреты.'}</p>
     <div class="group">
       <button class="action" id="share">${icon('share')}Поделиться</button>
       <button class="outline" id="again">${icon('refresh')}Сыграть ещё раз</button>
     </div>
-    <p class="hint">${simulated?'Демо · голоса смоделированы. ':''}При повторе меняется только личный счёт.</p>
-    <details ${issue.mode==='blitz'?'open':''}><summary>Ответы и голоса</summary>
+    <p class="hint">${simulated&&issue.mode!=='blitz'?'Доли смоделированы. ':''}При повторе меняется только личный счёт.</p>
+    <details ${issue.mode==='blitz'?'open':''}><summary>Разбор ответов</summary>
       ${history.map(({result,win,picked},i)=>{
         const item=issue.rounds[i]
         return `<div class="look"><strong>${i+1}. ${esc(item.ask)}</strong>
-          <p>Ваш ответ — ${esc(item.options[picked][0])}. ${win?'Верно.':'Верный ответ — '+esc(item.options[result.correct][0])+'.'}</p>
-          <div class="tally">${item.options.map(([name],k)=>`<div class="${result.correct===k?'right':''}"><span>${esc(name)}</span><b>${pct(result.shares[k])} · ${voices(result.counts[k])}</b><i style="width:${result.shares[k]}%"></i></div>`).join('')}</div>
-          <p>${result.prices?result.prices.map((n,id)=>esc(item.options[id][0])+' — '+(result.from===id?'от ':'')+cash(n)).join(', ')+'. ':''}${factText(result.fact)}</p>
-          <div class="refs"><span>Проверено ${date(issue.checked)}</span>${result.refs.map(([label,href])=>`<a href="${esc(href)}" target="_blank" rel="noopener noreferrer">${esc(label)} ${icon('arrow',15)}</a>`).join('')}</div></div>`
+          <p class="${win?'right':'wrong'}">${verdict(win)} Вы выбрали «${displayName(item.options[picked])}».</p>
+          <div class="tally">${item.options.map((o,k)=>`<div class="${result.correct===k?'right':''}">
+            <span>${result.correct===k?icon('check',16):''}${displayName(o)}${result.prices?' · '+(result.from===k?'от ':'')+cash(result.prices[k]):''}</span>
+            <b>${pct(result.shares[k])}</b><i style="width:${result.shares[k]}%"></i></div>`).join('')}</div>
+          <p>${factText(result.fact)}</p>
+          ${links(result.refs)}</div>`
       }).join('')}
     </details>
   </section>${more()}`

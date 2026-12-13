@@ -88,3 +88,15 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#312d32;color:white;m
 @media(max-width:397px){.brand span{white-space:normal;width:5em;line-height:.98}.brand img{width:29px;height:29px}}
 @media(max-width:345px){.brand{font-size:14px}#contacts span{padding:0 10px}}
 
+
+.refs{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);align-items:stretch;gap:12px;margin-top:13px}
+.refs a{font:500 16px/1.17 Golos,Arial,sans-serif;letter-spacing:-.015em;display:flex;justify-content:center;align-items:center;gap:7px;text-align:center;text-wrap:balance;min-height:46px;border-radius:9px;background:var(--fg);color:#fff;padding:9px 13px;transition:background .23s}
+.refs a:hover,.refs a:focus-visible{background:#494046;color:#fff}
+.refs a::selection,.refs a *::selection{color:#ffe187}
+.refs span{min-width:0;overflow-wrap:anywhere}
+@media(max-width:680px){
+ .refs{margin-top:10px;gap:10px}
+ .refs a{padding:9px 6px;min-height:45px;gap:3px}
+ .refs .icon{width:16px}
+ .look .refs{display:flex;align-items:stretch;flex-direction:column}
+}
