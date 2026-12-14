@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ru">
 <head>
-  <meta name="spoki-edition" content="issue0d18d3d7b1">
+  <meta name="spoki-edition" content="issuec54166ba47">
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="robots" content="noindex,nofollow">
@@ -260,9 +260,9 @@ html:has(.magazine){--paper:white;--fg:#0d0c0c;--bar:52px;--journal:Prata,Georgi
 <body class="magazine" data-app="" data-issue="vyhod-v-svet">
 <header id="top"></header>
 <main>
-  <a class="film" href="./journal/kino/#quiz" aria-label="Сыграть в блиц «Кино под ёлкой»">
+  <a class="film" href="./journal/kino/#quiz" aria-label="Пройти викторину «Кино под ёлкой»">
     <canvas width="3000" height="440" aria-hidden="true"></canvas>
-    <span><b>Кино под ёлкой</b>Пять фильмов, которые мы смотрим каждый декабрь<em>Пройти блиц</em></span>
+    <span><b>Кино под ёлкой</b>Пять фильмов, которые мы смотрим каждый декабрь<em>Пройти викторину</em></span>
   </a>
   <div class="newshead">
     <button id="topics" aria-label="Меню выпусков"><svg width="28" height="26" viewBox="0 0 28 26" stroke="currentColor" stroke-width="1.6"><path d="M1 10H27M1 16H27"/></svg></button>
@@ -296,7 +296,7 @@ html:has(.magazine){--paper:white;--fg:#0d0c0c;--bar:52px;--journal:Prata,Georgi
 ;(()=>{
   const anchor=document.currentScript
   if(!anchor||!/^https?:$/.test(location.protocol))return
-  const url=new URL('./widget.html?v=issue0d18d3d7b1',document.baseURI)
+  const url=new URL('./widget.html?v=issuec54166ba47',document.baseURI)
   const channel=Array.from(crypto.getRandomValues(new Uint8Array(16)),n=>n.toString(16).padStart(2,'0')).join('')
   const query=new URLSearchParams(location.search).get('slug')
   const type=anchor.dataset.quiz||'daily'
@@ -874,9 +874,9 @@ const catalog={
  "kino-pod-yolkoy": {
   "slug": "kino-pod-yolkoy",
   "title": "Кино под ёлкой",
-  "mode": "blitz",
+  
   "checked": "2026-12-13",
-  "teaser": "Пять зимних фильмов. Блиц без пауз.",
+  "teaser": "Пять вопросов о любимых зимних фильмах.",
   "rule": "Выбирайте один из двух вариантов. Результат предыдущего раунда появится над следующим вопросом.",
   "rounds": [
    {
@@ -1925,9 +1925,9 @@ const stories={
     after:'За пределами гостиной',end:'Увидеть приметы ушедшей эпохи можно в самых обыденных местах. В следующий раз, когда окажетесь в старом фойе, поднимите голову. Над дверью вполне может оказаться настоящая мозаика.'
   },
   'kino-pod-yolkoy':{
-    name:'Кино под ёлкой',art:'projector',tag:'Пять зимних фильмов. Блиц без пауз.',
+    name:'Кино под ёлкой',art:'projector',tag:'Пять вопросов о любимых зимних фильмах.',
     title:'От «Карнавальной ночи» до «Чародеев». Хорошо ли вы помните зимнее кино?',
-    lead:'«Иронию судьбы» можно включить с середины и сразу подхватить диалог. А кем работал Володя в «Зигзаге удачи»? В блице вы сразу увидите результат и следующий вопрос. В конце можно разобрать все пять ответов.',
+    lead:'«Иронию судьбы» можно включить с середины и сразу подхватить диалог. А кем работал Володя в «Зигзаге удачи»? После каждого ответа можно прочитать короткую историю о фильме. В конце можно разобрать все пять ответов.',
     after:'С чего начать киномарафон',end:'Попробуйте посмотреть подряд «Карнавальную ночь» и «Зигзаг удачи». Эльдар Рязанов снял эти новогодние комедии с разницей в двенадцать лет. Любопытно сравнить, что за это время изменилось в привычке встречать праздник с коллегами.'
   }
 }
