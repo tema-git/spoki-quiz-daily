@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ru">
 <head>
-  <meta name="spoki-edition" content="winter464e054de7">
+  <meta name="spoki-edition" content="issue0d18d3d7b1">
   <meta charset="utf-8">
   <base href="/spoki-quiz-daily/">
   <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -283,7 +283,7 @@ html:has(.magazine){--paper:white;--fg:#0d0c0c;--bar:52px;--journal:Prata,Georgi
 ;(()=>{
   const anchor=document.currentScript
   if(!anchor||!/^https?:$/.test(location.protocol))return
-  const url=new URL('./widget.html?v=winter464e054de7',document.baseURI)
+  const url=new URL('./widget.html?v=issue0d18d3d7b1',document.baseURI)
   const channel=Array.from(crypto.getRandomValues(new Uint8Array(16)),n=>n.toString(16).padStart(2,'0')).join('')
   const query=new URLSearchParams(location.search).get('slug')
   const type=anchor.dataset.quiz||'daily'
