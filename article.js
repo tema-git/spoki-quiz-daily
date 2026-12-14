@@ -46,19 +46,24 @@ if(id==='kino-pod-yolkoy'){
 }
 $('.further strong').insertAdjacentHTML('beforeend',icon('arrow',21))
 $('.skip').insertAdjacentHTML('beforeend',icon('arrow',20))
-const shareUrl=encodeURIComponent(articleURL(id))
-$('#tg').href='https://t.me/share/url?url='+shareUrl
-$('#vk').href='https://vk.com/share.php?url='+shareUrl
+function shareLinks(){
+  const url=encodeURIComponent(location.href)
+  $('#tg').href='https://t.me/share/url?url='+url
+  $('#vk').href='https://vk.com/share.php?url='+url
+}
+shareLinks()
+addEventListener('hashchange',shareLinks)
+addEventListener('popstate',shareLinks)
 $('#copy-story').innerHTML=icon('link',24)
 $('#copy-story').onclick=async e=>{
   const b=e.currentTarget
   try{
-    await navigator.clipboard.writeText(decodeURIComponent(shareUrl))
+    await navigator.clipboard.writeText(location.href)
     b.innerHTML=icon('check',23)
     setTimeout(()=>b.innerHTML=icon('link',24),1800)
   }catch{
     const field=pop('Ссылка на статью','<textarea aria-label="Ссылка" class="manual" readonly></textarea>').querySelector('textarea')
-    field.value=decodeURIComponent(shareUrl);field.select()
+    field.value=location.href;field.select()
   }
 }
 const renderLinks=ids=>ids.map(slug=>`<a class="edition" href="${articleURL(slug)}#quiz"><span><strong>${stories[slug].name}</strong><small>${stories[slug].tag}</small></span>${icon('arrow')}</a>`).join('')

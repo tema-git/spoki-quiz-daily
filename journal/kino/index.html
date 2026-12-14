@@ -306,14 +306,37 @@ html:has(.magazine){--paper:white;--fg:#0d0c0c;--bar:52px;--journal:Prata,Georgi
   const frame=document.createElement('iframe')
   frame.title='Викторина дня'
   frame.src=url.href
-  frame.setAttribute('allow',navigator.share?'clipboard-write; web-share':'clipboard-write')
   frame.referrerPolicy='no-referrer'
   frame.style.cssText='display:block;width:100%;height:600px;border:0;margin:0;max-width:100%;overflow:hidden;color-scheme:light'
   frame.setAttribute('scrolling','no')
   let queued=0
+  // Keep the article URL in its own browsing context, including any hash.
+  async function copyResult(score,total){
+    if(!Number.isInteger(total)||total<1||total>100||!Number.isInteger(score)||score<0||score>total)return
+    if(navigator.userActivation && !navigator.userActivation.isActive)return
+    const text=`У меня ${score}/${total}, попробуй ты!\n${location.href}`
+    try{
+      await navigator.clipboard.writeText(text)
+    }catch{
+      const area=document.createElement('textarea')
+      area.value=text;area.readOnly=true
+      area.setAttribute('aria-label','Результат и ссылка на статью')
+      area.style.cssText='box-sizing:border-box;display:block;width:100%;height:6em;font-size:16px'
+      frame.after(area);area.focus();area.select()
+      let ok=false
+      try{ok=document.execCommand('copy')}catch{}
+      if(!ok){area.addEventListener('blur',()=>area.remove(),{once:true});return}
+      area.remove();frame.focus({preventScroll:true})
+    }
+    frame.contentWindow?.postMessage({type:'spoki.copied',channel},url.origin)
+  }
   function receive(e){
     if(e.origin!==url.origin||e.source!==frame.contentWindow||!e.data||e.data.channel!==channel)return
     const value=e.data
+    if(value.type==='spoki.copy-result'){
+      copyResult(value.score,value.total)
+      return
+    }
     if(value.type==='spoki.resize' && Number.isInteger(value.height) && value.height>=80 && value.height<=4800){
       frame.style.height=value.height+'px'
     }
@@ -1058,13 +1081,17 @@ function pop(title,body){
   el.showModal()
   return el
 }
-async function copy(text,button){
+function copied(button){
+  if(!button||button.disabled)return
   const original=button.innerHTML
+  button.innerHTML=icon('check')+'Скопировано'
+  button.disabled=true
+  setTimeout(()=>{button.innerHTML=original;button.disabled=false},2000)
+}
+async function copy(text,button){
   try{
     await navigator.clipboard.writeText(text)
-    button.innerHTML=icon('check')+'Скопировано'
-    button.disabled=true
-    setTimeout(()=>{button.innerHTML=original;button.disabled=false},2000)
+    copied(button)
   }catch{
     let parent=button.parentElement
     let box=parent.querySelector('textarea')||document.createElement('textarea')
@@ -1920,19 +1947,24 @@ if(id==='kino-pod-yolkoy'){
 }
 $('.further strong').insertAdjacentHTML('beforeend',icon('arrow',21))
 $('.skip').insertAdjacentHTML('beforeend',icon('arrow',20))
-const shareUrl=encodeURIComponent(articleURL(id))
-$('#tg').href='https://t.me/share/url?url='+shareUrl
-$('#vk').href='https://vk.com/share.php?url='+shareUrl
+function shareLinks(){
+  const url=encodeURIComponent(location.href)
+  $('#tg').href='https://t.me/share/url?url='+url
+  $('#vk').href='https://vk.com/share.php?url='+url
+}
+shareLinks()
+addEventListener('hashchange',shareLinks)
+addEventListener('popstate',shareLinks)
 $('#copy-story').innerHTML=icon('link',24)
 $('#copy-story').onclick=async e=>{
   const b=e.currentTarget
   try{
-    await navigator.clipboard.writeText(decodeURIComponent(shareUrl))
+    await navigator.clipboard.writeText(location.href)
     b.innerHTML=icon('check',23)
     setTimeout(()=>b.innerHTML=icon('link',24),1800)
   }catch{
     const field=pop('Ссылка на статью','<textarea aria-label="Ссылка" class="manual" readonly></textarea>').querySelector('textarea')
-    field.value=decodeURIComponent(shareUrl);field.select()
+    field.value=location.href;field.select()
   }
 }
 const renderLinks=ids=>ids.map(slug=>`<a class="edition" href="${articleURL(slug)}#quiz"><span><strong>${stories[slug].name}</strong><small>${stories[slug].tag}</small></span>${icon('arrow')}</a>`).join('')

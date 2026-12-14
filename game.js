@@ -1,5 +1,5 @@
 import {draw,colors} from './illustrations.js'
-import {icon,esc,copy,number,tilt,reduced} from './ui.js'
+import {icon,esc,copy,copied,number,tilt,reduced} from './ui.js'
 
 const root=document.querySelector('#game')
 const widget=document.body.classList.contains('embedded')
@@ -19,6 +19,7 @@ if(nested){
   addEventListener('message',e=>{
     if(e.origin!==publisher||e.source!==parent||e.data?.channel!==channel)return
 
+    if(e.data.type==='spoki.copied')copied(root.querySelector('#share'))
     if(e.data.type==='spoki.entry' && !reduced.matches && Number.isFinite(e.data.entry))
       root.style.setProperty('--enter',1-Math.max(0,Math.min(1,e.data.entry)))
   })
@@ -29,7 +30,6 @@ const ctx=()=>({slug:issue.slug,qid:q().id})
 const factText=s=>esc(s).replace(/(\d) (?=\d{3}(?:\D|$)|₽)/g,'$1 ')
 const cash=n=>number(n)+' ₽'
 const pct=n=>n.toLocaleString('ru-RU')+'%'
-const urlFor=slug=>playURL(slug)
 const glint=`<svg class="glint" aria-hidden="true" width="55" height="22" viewBox="0 0 55 22" fill="currentColor"><path d="M47 0Q47 10 55 11Q47 12 47 22Q46 12 39 11Q46 10 47 0M0 11L33 10V12Z"/></svg>`
 const plate=(id,layer)=>`<canvas class="${layer}" data-drawing="${id}" ${layer==='subject'?'data-art="'+id+'"':''} width="960" height="600" aria-hidden="true"></canvas>`
 const art=id=>`<span class="art art-${id}" style="--tone:${colors[id]}">${plate(id,'sky')}${id==='grove'?plate(id,'far'):''}<span class="object">${plate(id,'subject')}${id==='goat'?plate(id,'jewels'):''}</span></span>`
@@ -260,8 +260,6 @@ function reveal(result,picked,source){
 }
 function finish(){
   const score=history.filter(v=>v.win).length, n=history.length
-  const text=`«${issue.title}». У меня ${score} из ${n}. А сколько угадаете вы?`
-  const url=urlFor(issue.slug)
   const wins=history.map(h=>`<span class="dot ${h.win?'won':''}">${icon(h.win?'check':'close')}</span>`).join('')
   root.innerHTML=`<section class="round final">
     ${heading(true)}
@@ -291,10 +289,9 @@ function finish(){
   paint()
   focusStep(root.querySelector('.medal'),true)
   root.querySelector('#again').onclick=()=>{index=0;practice=true;history=[];ask(true)}
-  root.querySelector('#share').onclick=async e=>{
-    const button=e.currentTarget
-    if(navigator.share)try{await navigator.share({title:issue.title,text,url});return}catch(err){if(err.name==='AbortError')return}
-    await copy(text+' '+url,button)
+  root.querySelector('#share').onclick=e=>{
+    if(nested){post('copy-result',{score,total:n});return}
+    copy(`У меня ${score}/${n}, попробуй ты!\n${location.href}`,e.currentTarget)
   }
 }
 let queued=false

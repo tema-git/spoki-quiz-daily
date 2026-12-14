@@ -36,13 +36,17 @@ export function pop(title,body){
   el.showModal()
   return el
 }
-export async function copy(text,button){
+export function copied(button){
+  if(!button||button.disabled)return
   const original=button.innerHTML
+  button.innerHTML=icon('check')+'Скопировано'
+  button.disabled=true
+  setTimeout(()=>{button.innerHTML=original;button.disabled=false},2000)
+}
+export async function copy(text,button){
   try{
     await navigator.clipboard.writeText(text)
-    button.innerHTML=icon('check')+'Скопировано'
-    button.disabled=true
-    setTimeout(()=>{button.innerHTML=original;button.disabled=false},2000)
+    copied(button)
   }catch{
     let parent=button.parentElement
     let box=parent.querySelector('textarea')||document.createElement('textarea')

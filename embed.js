@@ -13,14 +13,37 @@
   const frame=document.createElement('iframe')
   frame.title='Викторина дня'
   frame.src=url.href
-  frame.setAttribute('allow',navigator.share?'clipboard-write; web-share':'clipboard-write')
   frame.referrerPolicy='no-referrer'
   frame.style.cssText='display:block;width:100%;height:600px;border:0;margin:0;max-width:100%;overflow:hidden;color-scheme:light'
   frame.setAttribute('scrolling','no')
   let queued=0
+  // Keep the article URL in its own browsing context, including any hash.
+  async function copyResult(score,total){
+    if(!Number.isInteger(total)||total<1||total>100||!Number.isInteger(score)||score<0||score>total)return
+    if(navigator.userActivation && !navigator.userActivation.isActive)return
+    const text=`У меня ${score}/${total}, попробуй ты!\n${location.href}`
+    try{
+      await navigator.clipboard.writeText(text)
+    }catch{
+      const area=document.createElement('textarea')
+      area.value=text;area.readOnly=true
+      area.setAttribute('aria-label','Результат и ссылка на статью')
+      area.style.cssText='box-sizing:border-box;display:block;width:100%;height:6em;font-size:16px'
+      frame.after(area);area.focus();area.select()
+      let ok=false
+      try{ok=document.execCommand('copy')}catch{}
+      if(!ok){area.addEventListener('blur',()=>area.remove(),{once:true});return}
+      area.remove();frame.focus({preventScroll:true})
+    }
+    frame.contentWindow?.postMessage({type:'spoki.copied',channel},url.origin)
+  }
   function receive(e){
     if(e.origin!==url.origin||e.source!==frame.contentWindow||!e.data||e.data.channel!==channel)return
     const value=e.data
+    if(value.type==='spoki.copy-result'){
+      copyResult(value.score,value.total)
+      return
+    }
     if(value.type==='spoki.resize' && Number.isInteger(value.height) && value.height>=80 && value.height<=4800){
       frame.style.height=value.height+'px'
     }
